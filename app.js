@@ -1,12 +1,14 @@
 /**
  * سامانه ملی فرماندهی و رصد هوشمند محیط زیست ایران
- * نگارش: 2.1 (موتور چندگانه: GitHub Models / Groq Llama 3.3 / Gemini)
- * پایشگر اخبار بحرانی محیط زیست و تولید اسناد راهبردی
+ * نگارش: 2.1 (موتور چندگانه هوش مصنوعی متن‌باز: GitHub Models / Groq Llama 3.3 / Gemini)
+ * پایشگر برخط رویدادها، تحلیل کلان‌داده، نمودارهای BI و تدوین اسناد حاکمیتی
  */
 
 document.addEventListener('alpine:init', () => {
     Alpine.data('commandCenter', () => ({
-        // داده‌ها و وضعیت اصلی
+        // ==========================================
+        // ۱. داده‌ها و وضعیت‌های کلان سامانه
+        // ==========================================
         news: [],
         filteredNews: [],
         kpis: {
@@ -26,13 +28,13 @@ document.addEventListener('alpine:init', () => {
             total_accepted: 0,
             schema_version: '7.0'
         },
-        
-        // تب‌ها و لایه‌های مدیریتی
-        activeTab: 'command', // command, bi, atlas, redroom
+
+        // ناوبری و تب‌های مدیریتی
+        activeTab: 'command', // مقادیر: 'command', 'bi', 'atlas', 'redroom'
         loading: true,
         error: null,
-        
-        // فیلترها
+
+        // لایه فیلترهای هفت‌گانه
         searchQuery: '',
         selectedCategory: 'all',
         selectedProvince: 'all',
@@ -40,8 +42,11 @@ document.addEventListener('alpine:init', () => {
         selectedStance: 'all',
         selectedSeverity: 'all',
         selectedAgency: 'all',
-        
-        // هوش مصنوعی و کلید
+
+        // تم تاریک / روشن
+        darkMode: localStorage.getItem('doe_dark_mode') === 'true',
+
+        // متغیرهای هوش مصنوعی
         apiKey: localStorage.getItem('doe_ai_api_key_v2') || localStorage.getItem('doe_gemini_api_key_v5') || '',
         aiProviderName: 'تشخیص خودکار',
         aiModalOpen: false,
@@ -58,26 +63,49 @@ document.addEventListener('alpine:init', () => {
             targetNewsTitle: ''
         },
         copilotPrompt: '',
-        
-        // تم تیره/روشن
-        darkMode: localStorage.getItem('doe_dark_mode') === 'true',
 
-        // مقداردهی اولیه
+        // متغیرهای نگه‌دارنده نمودارهای Chart.js
+        charts: {
+            category: null,
+            province: null,
+            asset: null,
+            stance: null
+        },
+
+        // ==========================================
+        // ۲. مقداردهی اولیه (Initialization)
+        // ==========================================
         async init() {
             this.applyTheme();
             this.detectProvider();
             await this.loadData();
-            
-            // بازآرایی آیکون‌ها
+
+            // ناظر تغییر تب جهت بارگذاری مجدد نمودارها
+            this.$watch('activeTab', (newTab) => {
+                if (newTab === 'bi') {
+                    this.$nextTick(() => {
+                        this.initOrUpdateCharts();
+                    });
+                }
+                this.$nextTick(() => {
+                    if (window.lucide) lucide.createIcons();
+                });
+            });
+
+            // تنظیم آیکون‌ها
             this.$nextTick(() => {
                 if (window.lucide) lucide.createIcons();
             });
         },
 
+        // مدیریت تم
         toggleDarkMode() {
             this.darkMode = !this.darkMode;
             localStorage.setItem('doe_dark_mode', this.darkMode);
             this.applyTheme();
+            if (this.activeTab === 'bi') {
+                this.initOrUpdateCharts();
+            }
         },
 
         applyTheme() {
@@ -88,42 +116,27 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        detectProvider() {
-            const key = this.apiKey.trim();
-            if (key.startsWith('ghp_') || key.startsWith('github_pat_')) {
-                this.aiProviderName = 'GitHub Models (Llama 3.3 70B - متن‌باز)';
-            } else if (key.startsWith('gsk_')) {
-                this.aiProviderName = 'Groq Cloud (Llama 3.3 70B - فوق سریع)';
-            } else if (key.length > 20) {
-                this.aiProviderName = 'Google Gemini API';
-            } else {
-                this.aiProviderName = 'تنظیم نشده';
-            }
-        },
-
-        saveApiKey() {
-            localStorage.setItem('doe_ai_api_key_v2', this.apiKey.trim());
-            this.detectProvider();
-            this.keyModalOpen = false;
-            alert(`✅ کلید هوش مصنوعی ذخیره شد.\nسرویس شناسایی‌شده: ${this.aiProviderName}`);
-        },
-
+        // ==========================================
+        // ۳. بارگذاری و فیلتر داده‌ها
+        // ==========================================
         async loadData() {
             this.loading = true;
             this.error = null;
             try {
-                const res = await fetch(`news_data.json?t=${Date.now()}`);
-                if (!res.ok) throw new Error(`خطا در بارگذاری داده‌ها (${res.status})`);
-                const data = await res.json();
+                const response = await fetch(`news_data.json?t=${Date.now()}`);
+                if (!response.ok) {
+                    throw new Error(`عدم موفقیت در دریافت پایگاه داده (${response.status})`);
+                }
+                const data = await response.json();
                 
-                this.news = data.articles || [];
+                this.news = Array.isArray(data.articles) ? data.articles : [];
                 this.kpis = data.kpis || this.kpis;
                 this.metadata = data.metadata || this.metadata;
-                
+
                 this.applyFilters();
             } catch (err) {
-                console.error(err);
-                this.error = 'عدم دسترسی به داده‌های مانیتورینگ. لطفاً از اجرای موفق GitHub Action اطمینان حاصل کنید.';
+                console.error("خطا در بارگذاری داده‌های مانیتورینگ:", err);
+                this.error = "خطا در بارگذاری پایگاه داده اخبار زیست‌محیطی. لطفاً از اجرای بی‌نقص اکشن GitHub مطمئن شوید.";
             } finally {
                 this.loading = false;
                 this.$nextTick(() => {
@@ -132,23 +145,36 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        // فیلترهای ترکیبی
         applyFilters() {
-            this.filteredNews = this.news.filter(item => {
-                const matchSearch = !this.searchQuery || 
-                    item.title.includes(this.searchQuery) || 
-                    item.summary.includes(this.searchQuery) ||
-                    item.province.includes(this.searchQuery) ||
-                    item.environmental_asset.includes(this.searchQuery);
+            const query = this.searchQuery.trim().toLowerCase();
 
-                const matchCat = this.selectedCategory === 'all' || item.category === this.selectedCategory;
-                const matchProv = this.selectedProvince === 'all' || item.province === this.selectedProvince;
+            this.filteredNews = this.news.filter(item => {
+                // ۱. جستجوی متنی
+                const matchSearch = !query || 
+                    (item.title && item.title.toLowerCase().includes(query)) ||
+                    (item.summary && item.summary.toLowerCase().includes(query)) ||
+                    (item.province && item.province.toLowerCase().includes(query)) ||
+                    (item.environmental_asset && item.environmental_asset.toLowerCase().includes(query));
+
+                // ۲. فیلتر حوزه تخصصی
+                const matchCategory = this.selectedCategory === 'all' || item.category === this.selectedCategory;
+
+                // ۳. فیلتر استان
+                const matchProvince = this.selectedProvince === 'all' || item.province === this.selectedProvince;
+
+                // ۴. فیلتر سرمایه محیط زیستی
                 const matchAsset = this.selectedAsset === 'all' || item.environmental_asset === this.selectedAsset;
+
+                // ۵. فیلتر جهت‌گیری رسانه‌ای
                 const matchStance = this.selectedStance === 'all' || item.doe_stance === this.selectedStance;
-                const matchSev = this.selectedSeverity === 'all' || item.severity === this.selectedSeverity;
+
+                // ۶. فیلتر سطح بحران
+                const matchSeverity = this.selectedSeverity === 'all' || item.severity === this.selectedSeverity;
+
+                // ۷. فیلتر خبرگزاری
                 const matchAgency = this.selectedAgency === 'all' || item.agency === this.selectedAgency;
 
-                return matchSearch && matchCat && matchProv && matchAsset && matchStance && matchSev && matchAgency;
+                return matchSearch && matchCategory && matchProvince && matchAsset && matchStance && matchSeverity && matchAgency;
             });
 
             this.$nextTick(() => {
@@ -167,6 +193,9 @@ document.addEventListener('alpine:init', () => {
             this.applyFilters();
         },
 
+        // ==========================================
+        // ۴. استایل‌ها، نشان‌ها و دسته‌بندی‌ها
+        // ==========================================
         getCategoryStyle(category) {
             const styles = {
                 'هوا و مازوت': 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-900',
@@ -181,26 +210,57 @@ document.addEventListener('alpine:init', () => {
         },
 
         getSeverityBadge(sev) {
-            if (sev === 'critical') return { text: 'بحرانی', class: 'bg-red-500 text-white animate-pulse' };
-            if (sev === 'warning') return { text: 'هشدار', class: 'bg-amber-500 text-white' };
+            if (sev === 'critical') {
+                return { text: 'بحرانی', class: 'bg-red-500 text-white font-bold animate-pulse' };
+            }
+            if (sev === 'warning') {
+                return { text: 'هشدار', class: 'bg-amber-500 text-white font-medium' };
+            }
             return { text: 'عادی', class: 'bg-emerald-500 text-white' };
         },
 
         getStanceBadge(stance) {
-            if (stance === 'critical_of_doe') return { text: 'انتقادی / مطالبه‌گر', class: 'text-rose-600 bg-rose-50 dark:bg-rose-900/30' };
-            if (stance === 'positive_doe') return { text: 'عملکرد مثبت سازمان', class: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-900/30' };
-            return { text: 'بی‌طرف / گزارشی', class: 'text-slate-600 bg-slate-50 dark:bg-slate-800' };
+            if (stance === 'critical_of_doe') {
+                return { text: 'انتقادی / مطالبه‌گر', class: 'text-rose-600 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800' };
+            }
+            if (stance === 'positive_doe') {
+                return { text: 'اقدام مثبت سازمان', class: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800' };
+            }
+            return { text: 'بی‌طرف / گزارشی', class: 'text-slate-600 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700' };
         },
 
-        // موتور فراخوانی هوش مصنوعی جامع (GitHub / Groq / Gemini)
-        async callUnifiedAI(promptText, systemInstruction = "شما دستیار ارشد هوش مصنوعی و تحلیل‌گر ارشد ریاست سازمان حفاظت محیط زیست ایران هستید. پاسخ‌ها باید کاملاً رسمی، دقیق، اداری، بدون شعار و مبتنی بر ضوابط قانونی و کارشناسی محیط زیست ایران باشند.") {
+        // ==========================================
+        // ۵. موتور هوش مصنوعی چندگانه (Universal AI Engine)
+        // ==========================================
+        detectProvider() {
+            const key = this.apiKey.trim();
+            if (key.startsWith('ghp_') || key.startsWith('github_pat_')) {
+                this.aiProviderName = 'GitHub Models (Llama 3.3 70B متن‌باز)';
+            } else if (key.startsWith('gsk_')) {
+                this.aiProviderName = 'Groq Cloud (Llama 3.3 70B فوق‌سریع)';
+            } else if (key.length > 20) {
+                this.aiProviderName = 'Google Gemini API';
+            } else {
+                this.aiProviderName = 'تنظیم نشده (نیازمند کلید)';
+            }
+        },
+
+        saveApiKey() {
+            const key = this.apiKey.trim();
+            localStorage.setItem('doe_ai_api_key_v2', key);
+            this.detectProvider();
+            this.keyModalOpen = false;
+            alert(`✅ کلید هوش مصنوعی با موفقیت ثبت گردید.\nسرویس فعال‌شده: ${this.aiProviderName}`);
+        },
+
+        async callUnifiedAI(promptText, systemInstruction = "شما دستیار ارشد هوش مصنوعی و مشاور عالی ریاست سازمان حفاظت محیط زیست جمهوری اسلامی ایران هستید. لحن شما اداری، رسمی، کارشناسی، مستند، حقوقی و متمرکز بر حفاظت از انفال و محیط زیست کشور است.") {
             const key = this.apiKey.trim();
             if (!key) {
                 this.keyModalOpen = true;
-                throw new Error("لطفاً ابتدا کلید API خود (توکن گیت‌هاب، Groq یا Gemini) را وارد کنید.");
+                throw new Error("کلید هوش مصنوعی تنظیم نشده است. لطفاً ابتدا توکن گیت‌هاب (GitHub Models) یا کلید Groq خود را وارد نمایید.");
             }
 
-            // ۱. حالت گیت‌هاب (GitHub Models)
+            // ۱. سرویس متن‌باز رسمی گیت‌هاب (GitHub Models - Azure Inference)
             if (key.startsWith('ghp_') || key.startsWith('github_pat_')) {
                 const response = await fetch("https://models.inference.ai.azure.com/chat/completions", {
                     method: "POST",
@@ -214,20 +274,20 @@ document.addEventListener('alpine:init', () => {
                             { role: "system", content: systemInstruction },
                             { role: "user", content: promptText }
                         ],
-                        temperature: 0.3,
+                        temperature: 0.35,
                         max_tokens: 3000
                     })
                 });
 
                 if (!response.ok) {
-                    const errData = await response.json().catch(() => ({}));
-                    throw new Error(`خطای GitHub Models (${response.status}): ${errData.error?.message || response.statusText}`);
+                    const errorJson = await response.json().catch(() => ({}));
+                    throw new Error(`خطای GitHub Models (${response.status}): ${errorJson.error?.message || response.statusText}`);
                 }
                 const resData = await response.json();
                 return resData.choices[0].message.content;
             }
 
-            // ۲. حالت Groq (Llama 3.3 70B)
+            // ۲. سرویس فوق سریع Groq (Llama 3.3 70B متن‌باز)
             if (key.startsWith('gsk_')) {
                 const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
                     method: "POST",
@@ -241,244 +301,476 @@ document.addEventListener('alpine:init', () => {
                             { role: "system", content: systemInstruction },
                             { role: "user", content: promptText }
                         ],
-                        temperature: 0.3,
+                        temperature: 0.35,
                         max_tokens: 3000
                     })
                 });
 
                 if (!response.ok) {
-                    const errData = await response.json().catch(() => ({}));
-                    throw new Error(`خطای Groq (${response.status}): ${errData.error?.message || response.statusText}`);
+                    const errorJson = await response.json().catch(() => ({}));
+                    throw new Error(`خطای Groq API (${response.status}): ${errorJson.error?.message || response.statusText}`);
                 }
                 const resData = await response.json();
                 return resData.choices[0].message.content;
             }
 
-            // ۳. حالت پشتیبان Google Gemini
-            const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${key}`;
-            const response = await fetch(geminiUrl, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: `${systemInstruction}\n\n${promptText}` }] }],
-                    generationConfig: { temperature: 0.3, maxOutputTokens: 3000 }
-                })
-            });
+            // ۳. سرویس Gemini با مدل جدید و خطایابی خودکار
+            const geminiModels = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-1.5-flash'];
+            let lastGeminiError = '';
 
-            if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                throw new Error(`خطای Gemini (${response.status}): ${errData.error?.message || response.statusText}`);
+            for (const model of geminiModels) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`;
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: `${systemInstruction}\n\n${promptText}` }] }],
+                            generationConfig: { temperature: 0.35, maxOutputTokens: 3000 }
+                        })
+                    });
+
+                    if (response.ok) {
+                        const resData = await response.json();
+                        return resData.candidates[0].content.parts[0].text;
+                    } else {
+                        const err = await response.json().catch(() => ({}));
+                        lastGeminiError = err.error?.message || response.statusText;
+                    }
+                } catch (e) {
+                    lastGeminiError = e.message;
+                }
             }
-            const resData = await response.json();
-            return resData.candidates[0].content.parts[0].text;
+
+            throw new Error(`خطای سرویس هوش مصنوعی: ${lastGeminiError || 'عدم امکان برقراری ارتباط با مدل انتخابی'}`);
         },
 
-        // تولید بولتن هیئت دولت
+        // ==========================================
+        // ۶. تولید اسناد رسمی، بولتن و مکاتبات
+        // ==========================================
         async generateGovernmentBulletin() {
             this.aiModalOpen = true;
             this.aiLoading = true;
             this.aiResult = '';
-            
-            const now = new Date().toLocaleDateString('fa-IR');
+
+            const today = new Date().toLocaleDateString('fa-IR');
             this.aiDocMeta = {
-                title: 'بولتن راهبردی و گزارش وضعیت بحران‌های محیط‌زیستی کشور',
+                title: 'بولتن راهبردی و گزارش وضعیت رخدادهای زیست‌محیطی کشور',
                 docNumber: `DOE-GOV-${Math.floor(1000 + Math.random() * 9000)}`,
-                date: now,
-                classification: 'خیلی محرمانه - ویژه اعضای هیئت دولت',
+                date: today,
+                classification: 'خیلی محرمانه - ویژه اعضای محترم هیئت دولت',
                 targetProvince: 'سراسر کشور',
-                targetNewsTitle: 'خلاصه وضعیت بحران‌های ۲۴ ساعت گذشته'
+                targetNewsTitle: 'خلاصه وضعیت بحران‌های زیست‌محیطی ۲۴ ساعت گذشته'
             };
 
-            const criticalItems = this.news.filter(n => n.severity === 'critical').slice(0, 8);
-            const warningItems = this.news.filter(n => n.severity === 'warning').slice(0, 5);
+            const criticalNews = this.news.filter(n => n.severity === 'critical').slice(0, 10);
+            const warningNews = this.news.filter(n => n.severity === 'warning').slice(0, 6);
 
             const prompt = `
-اطلاعات پایش برخط محیط زیست ایران در تاریخ ${now}:
+اطلاعات برخط پایش محیط زیست ایران در تاریخ ${today}:
 - وضعیت بحران ملی (DEFCON): سطح ${this.kpis.defcon_level} (${this.kpis.defcon_label})
 - تعداد کل اخبار بحرانی قرمز: ${this.kpis.critical_count}
-- استان دارای بیشترین تنش: ${this.kpis.top_crisis_province}
+- تعداد اخبار زرد و هشدار: ${this.kpis.warning_count}
+- استان دارای بالاترین بار بحرانی: ${this.kpis.top_crisis_province}
+- درصد اخبار مطالبه‌گر یا منتقد سازمان: ${this.kpis.criticism_rate}٪
 
-عناوین اخبار بحرانی قرمز:
-${criticalItems.map((n, i) => `${i+1}. [استان ${n.province} | بخش ${n.category}] ${n.title} (منبع: ${n.agency})`).join('\n')}
+فهرست رخدادهای قرمز بحرانی اخیر:
+${criticalNews.map((n, i) => `${i+1}. [استان: ${n.province} | حوزه: ${n.category}] ${n.title} (منبع: ${n.agency})`).join('\n')}
 
-عناوین اخبار زرد و هشدار:
-${warningItems.map((n, i) => `${i+1}. [استان ${n.province}] ${n.title}`).join('\n')}
+فهرست رخدادهای زرد (هشدار):
+${warningNews.map((n, i) => `${i+1}. [استان: ${n.province}] ${n.title}`).join('\n')}
 
-دستورالعمل: لطفاً یک بولتن تحلیلی مدیریتی سطح عالی (Executive Brief) در قالب مارک‌داون برای «معاون رئیس‌جمهور و رئیس سازمان حفاظت محیط زیست جهت ارائه به هیئت دولت» تدوین کنید که شامل بخش‌های زیر باشد:
-1. خلاصه اجرایی وضعیت زیست‌محیطی کشور در ۲۴ ساعت گذشته
-2. کانون‌های اصلی بحران و تهدیدات آنی (تفکیک به آب/هوا/پسماند/حیات وحش)
-3. تحلیل موج رسانه‌ای و مطالبات افکار عمومی
-4. جدول دستورات پیشنهادی به تفکیک وزرای ذیربط (وزارت نیرو، نفت، صمت، کشور)
-5. پیشنهاد اقدام عاجل رئیس سازمان در جلسه هیئت وزیران
+دستورالعمل تدوین بولتن رسمی:
+لطفاً یک بولتن تحلیلی و راهبردی سطح عالی (Executive Briefing) برای «معاون رئیس‌جمهور و رئیس سازمان حفاظت محیط زیست جهت ارائه در جلسه هیئت وزیران» تنظیم فرمایید. این سند باید با ساختار زیر باشد:
+1. خلاصه اجرایی وضعیت زیست‌محیطی ۲۴ ساعت اخیر کشور (Executive Summary)
+2. تحلیل کانون‌های اصلی تنش به تفکیک (آب و تالاب، کیفیت هوا و سوخت، حیات وحش، پسماند صنعتی)
+3. بررسی جریان رسانه‌ای، انتقادات فعالان محیط زیست و میزان حساسیت افکار عمومی
+4. جدول تکالیف پیشنهادی به تفکیک وزارت‌خانه‌های ذیربط (وزارت نفت، وزارت نیرو، وزارت صمت، وزارت کشور و جهاد کشاورزی)
+5. پیشنهادات تصمیم‌گیری فوری جهت تصویب در جلسه هیئت دولت
 `;
 
             try {
-                const result = await this.callUnifiedAI(prompt);
-                this.aiResult = marked.parse(result);
+                const responseText = await this.callUnifiedAI(prompt);
+                this.aiResult = marked.parse(responseText);
             } catch (err) {
-                this.aiResult = `<div class="p-4 bg-red-50 text-red-700 rounded-2xl border border-red-200">❌ ${err.message}</div>`;
+                this.aiResult = `<div class="p-5 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl font-medium">❌ خطا در تولید بولتن: ${err.message}</div>`;
             } finally {
                 this.aiLoading = false;
             }
         },
 
-        // دستور اقدام استانی
         async generateProvinceOrder(item) {
             this.aiModalOpen = true;
             this.aiLoading = true;
             this.aiResult = '';
 
-            const now = new Date().toLocaleDateString('fa-IR');
+            const today = new Date().toLocaleDateString('fa-IR');
             this.aiDocMeta = {
-                title: `ابلاغیه فوری و دستور عملیاتی پایش زیست‌محیطی`,
+                title: `ابلاغیه فوری و دستور عملیاتی پایش بحران محیط‌زیستی`,
                 docNumber: `DOE-ORD-${Math.floor(1000 + Math.random() * 9000)}`,
-                date: now,
-                classification: 'فوری - اقدام آنی',
+                date: today,
+                classification: 'فوری - اقدام آنی ۴۸ ساعته',
                 targetProvince: item.province,
                 targetNewsTitle: item.title
             };
 
             const prompt = `
 موضوع رخداد: ${item.title}
-استان: ${item.province}
-حوزه تخصصی: ${item.category}
-منبع خبر: ${item.agency}
-خلاصه رویداد: ${item.summary}
+استان هدف: ${item.province}
+حوزه موضوعی: ${item.category}
+منبع گزارش: ${item.agency}
+شرح خلاصه: ${item.summary}
 
-دستورالعمل: یک «حکم مأموریت و ابلاغیه اداری آنی» از سوی معاون رئیس‌جمهور به «مدیرکل حفاظت محیط زیست استان ${item.province}» تنظیم کنید.
-شامل:
-۱. شرح مختصر تهدید و اعلام بازه زمانی ۴۸ ساعته برای ارسال گزارش میدانی
-۲. ۵ دستور کار فنی مشخص (اعزام یگان حفاظت، پایش آزمایشگاهی، اخطار به صنایع، پلمب یا اعلام جرم در مراجع قضایی)
-۳. هماهنگی با دادستان استان و استانداری
-۴. تعیین مسئول پاسخگویی به افکار عمومی در استان
+دستورالعمل تدوین ابلاغیه:
+به عنوان رئیس سازمان حفاظت محیط زیست کشور، یک «دستور فوری و الزام‌آور اداری» خطاب به «مدیرکل حفاظت محیط زیست استان ${item.province}» تنظیم کنید که دارای بندهای مشخص زیر باشد:
+۱. اخطار قانونی و یادآوری وظایف نظارتی اداره‌کل استان بر اساس قوانین حفاظت و بهسازی محیط زیست.
+۲. مأموریت به یگان حفاظت و کارشناسان پایش جهت بازرسی سرزده میدانی در کمتر از ۲۴ ساعت.
+۳. هماهنگی فوری با دادستان عمومی و انقلاب مرکز استان و طرح شکایت قضایی در صورت احراز جرم یا تخلف زیست‌محیطی.
+۴. الزام به ارسال گزارش مکتوب، مصور و آزمایشگاهی ظرف ۴۸ ساعت به دبیرخانه ستاد مرکزی.
+۵. تعیین تکلیف مواجهه رسانه‌ای و اطلاع‌رسانی شفاف به مردم استان جهت آرامش‌بخشی به جامعه.
 `;
 
             try {
-                const result = await this.callUnifiedAI(prompt);
-                this.aiResult = marked.parse(result);
+                const responseText = await this.callUnifiedAI(prompt);
+                this.aiResult = marked.parse(responseText);
             } catch (err) {
-                this.aiResult = `<div class="p-4 bg-red-50 text-red-700 rounded-2xl border border-red-200">❌ ${err.message}</div>`;
+                this.aiResult = `<div class="p-5 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl font-medium">❌ خطا در صدور دستور استانی: ${err.message}</div>`;
             } finally {
                 this.aiLoading = false;
             }
         },
 
-        // جوابیه رسمی رسانه‌ای
         async generateMediaResponse(item) {
             this.aiModalOpen = true;
             this.aiLoading = true;
             this.aiResult = '';
 
-            const now = new Date().toLocaleDateString('fa-IR');
+            const today = new Date().toLocaleDateString('fa-IR');
             this.aiDocMeta = {
                 title: `بیانیه و جوابیه رسمی سازمان حفاظت محیط زیست`,
                 docNumber: `DOE-PR-${Math.floor(1000 + Math.random() * 9000)}`,
-                date: now,
-                classification: 'جهت انتشار عمومی در رسانه‌ها',
+                date: today,
+                classification: 'جهت انتشار عمومی در خبرگزاری‌ها و مطبوعات',
                 targetProvince: item.province,
                 targetNewsTitle: item.title
             };
 
             const prompt = `
-تیتر گزارش رسانه‌ای منتشر شده: ${item.title}
-خبرگزاری منتشرکننده: ${item.agency}
-موضوع: ${item.category} در استان ${item.province}
-رویکرد خبر: انتقادی / مطالبه‌گرانه
+تیتر خبر یا گزارش رسانه‌ای: ${item.title}
+رسانه منتشرکننده: خبرگزاری ${item.agency}
+حوزه: ${item.category} در استان ${item.province}
+جهت‌گیری خبر: انتقادی / پیگیری تخلف و کاستی‌ها
 
-دستورالعمل: به عنوان مدیرکل روابط عمومی و امور رسانه سازمان حفاظت محیط زیست، یک «جوابیه متقن، اخلاقی، فنی و مستند» خطاب به مدیرمسئول خبرگزاری ${item.agency} تنظیم کنید که:
-۱. ضمن تشکر از دغدغه‌مندی اصحاب رسانه، اقدامات عملیاتی سازمان در این خصوص را تشریح کند.
-۲. آمار و قوانین بالادستی مربوطه را یادآوری نماید.
-۳. از سیاه‌نمایی غیرکارشناسی جلوگیری کرده و اقدامات اصلاحی در حال انجام را به زبان امیدبخش و شفاف برای مردم تبیین کند.
+دستورالعمل تدوین جوابیه:
+به عنوان «مدیرکل روابط عمومی و امور رسانه سازمان حفاظت محیط زیست»، جوابیه‌ای مستند، محترمانه، منطبق بر اصول حرفه‌ای و مبتنی بر قانون مطبوعات برای مدیرمسئول خبرگزاری ${item.agency} تنظیم کنید که:
+۱. از مسئولیت‌پذیری رسانه و دغدغه‌مندی خبرنگاران در صیانت از انفال الهی تقدیر شود.
+۲. اقدامات عملیاتی، پایش‌های آزمایشگاهی و پیگیری‌های حقوقی انجام‌شده توسط سازمان در این موضوع با ذکر مصادیق تشریح گردد.
+۳. ابعاد قانونی و محدودیت‌های سایر دستگاه‌های همکار (نظیر تکالیف صنایع، منابع طبیعی، نیرو و...) با حفظ اصل پاسخگویی شفاف تبیین شود.
+۴. اقدامات در حال اجرا و برنامه‌های اصلاحی با لحنی اطمینان‌بخش و امیدآفرین به اطلاع شهروندان رسانده شود.
 `;
 
             try {
-                const result = await this.callUnifiedAI(prompt);
-                this.aiResult = marked.parse(result);
+                const responseText = await this.callUnifiedAI(prompt);
+                this.aiResult = marked.parse(responseText);
             } catch (err) {
-                this.aiResult = `<div class="p-4 bg-red-50 text-red-700 rounded-2xl border border-red-200">❌ ${err.message}</div>`;
+                this.aiResult = `<div class="p-5 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl font-medium">❌ خطا در تولید جوابیه رسانه‌ای: ${err.message}</div>`;
             } finally {
                 this.aiLoading = false;
             }
         },
 
-        // دستیار و تحلیل‌گر سفارشی (Copilot)
-        async runCustomCopilot() {
-            if (!this.copilotPrompt.trim()) return;
+        async runCustomCopilot(promptOverride = null) {
+            const query = promptOverride || this.copilotPrompt;
+            if (!query.trim()) return;
+
             this.aiModalOpen = true;
             this.copilotModalOpen = false;
             this.aiLoading = true;
             this.aiResult = '';
 
-            const now = new Date().toLocaleDateString('fa-IR');
+            const today = new Date().toLocaleDateString('fa-IR');
             this.aiDocMeta = {
-                title: 'گزارش تحلیل راهبردی و پاسخ به پرسش مدیریتی',
-                docNumber: `DOE-AI-${Math.floor(1000 + Math.random() * 9000)}`,
-                date: now,
-                classification: 'گزارش کارشناسی ارشد',
+                title: 'تحلیل کارشناسی و راهبردی دستیار هوشمند محیط زیست',
+                docNumber: `DOE-COPILOT-${Math.floor(1000 + Math.random() * 9000)}`,
+                date: today,
+                classification: 'سند مشورتی کارشناسی ارشد',
                 targetProvince: 'ستاد مرکزی',
-                targetNewsTitle: this.copilotPrompt
+                targetNewsTitle: query
             };
 
-            const sampleNews = this.news.slice(0, 15).map(n => `[${n.province}|${n.category}|شدت:${n.severity}] ${n.title}`).join('\n');
+            const sampleNewsContext = this.news.slice(0, 20).map(n => 
+                `• [${n.province} | ${n.category} | وضعیت: ${n.severity}] ${n.title}`
+            ).join('\n');
+
             const prompt = `
-داده‌های رصد زنده محیط زیست ایران:
-${sampleNews}
+داده‌های حاصل از آخرین پایش زیست‌محیطی سراسر کشور:
+${sampleNewsContext}
 
-پرسش یا مأموریت رئیس سازمان:
-"${this.copilotPrompt}"
+پرسش، دغدغه یا دستور کار ارجاع‌شده توسط ریاست سازمان:
+"${query}"
 
-دستورالعمل: به عنوان مشاور ارشد علمی و اجرایی، تحلیلی مستند، عملیاتی و با ارائه راهکارهای ۳۰ روزه و ۱۰۰ روزه تنظیم نمایید.
+دستورالعمل:
+بر مبنای آخرین داده‌های واصله و احکام برنامه هفتم پیشرفت و قوانین محیط زیستی کشور، گزارشی تحلیلی، واقع‌بینانه و شامل سناریوهای اقدام کوتاه‌مدت (یک ماهه) و میان‌مدت تدوین فرمایید.
 `;
 
             try {
-                const result = await this.callUnifiedAI(prompt);
-                this.aiResult = marked.parse(result);
+                const responseText = await this.callUnifiedAI(prompt);
+                this.aiResult = marked.parse(responseText);
             } catch (err) {
-                this.aiResult = `<div class="p-4 bg-red-50 text-red-700 rounded-2xl border border-red-200">❌ ${err.message}</div>`;
+                this.aiResult = `<div class="p-5 bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl font-medium">❌ خطا در پردازش دستیار هوشمند: ${err.message}</div>`;
             } finally {
                 this.aiLoading = false;
             }
         },
 
-        // چاپ و خروجی سند
         printDocument() {
             window.print();
         },
 
         copyDocument() {
-            const content = document.getElementById('printable-doc-content');
-            if (content) {
-                navigator.clipboard.writeText(content.innerText);
-                alert('✅ متن سند رسمی در کلیپ‌بورد کپی شد.');
+            const contentBox = document.getElementById('printable-doc-content');
+            if (contentBox) {
+                navigator.clipboard.writeText(contentBox.innerText);
+                alert('✅ متن کامل سند اداری در حافظه کلیپ‌بورد کپی شد.');
             }
         },
 
-        // خروجی اکسل استاندارد با UTF-8 BOM
+        // ==========================================
+        // ۷. خروجی اکسل استاندارد (CSV UTF-8 BOM)
+        // ==========================================
         exportToExcel() {
-            const headers = ['کد خبر', 'عنوان خبر', 'استان', 'حوزه تخصصی', 'سطح بحران', 'رویکرد نسبت به سازمان', 'سرمایه زیست‌محیطی', 'خبرگزاری', 'تاریخ انتشار', 'لینک منبع'];
-            
+            if (!this.filteredNews.length) {
+                alert('هیچ داده‌ای برای صدور خروجی وجود ندارد.');
+                return;
+            }
+
+            const headers = ['شناسه خبر', 'عنوان رخداد', 'استان', 'حوزه تخصصی', 'سطح بحران', 'رویکرد رسانه', 'سرمایه زیست‌محیطی', 'خبرگزاری', 'تاریخ شمسی', 'پیوند اصلی'];
             const rows = this.filteredNews.map(item => [
                 `"${item.id}"`,
-                `"${item.title.replace(/"/g, '""')}"`,
-                `"${item.province}"`,
-                `"${item.category}"`,
-                `"${item.severity}"`,
-                `"${item.doe_stance}"`,
-                `"${item.environmental_asset}"`,
-                `"${item.agency}"`,
-                `"${item.jalali_date}"`,
-                `"${item.link}"`
+                `"${(item.title || '').replace(/"/g, '""')}"`,
+                `"${item.province || ''}"`,
+                `"${item.category || ''}"`,
+                `"${item.severity || ''}"`,
+                `"${item.doe_stance || ''}"`,
+                `"${item.environmental_asset || ''}"`,
+                `"${item.agency || ''}"`,
+                `"${item.jalali_date || ''}"`,
+                `"${item.link || ''}"`
             ]);
 
             const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.setAttribute('href', url);
-            link.setAttribute('download', `DOE_Monitoring_Export_${Date.now()}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const downloadLink = document.createElement('a');
+            downloadLink.setAttribute('href', url);
+            downloadLink.setAttribute('download', `DOE_Monitoring_Data_${Date.now()}.csv`);
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        },
+
+        // ==========================================
+        // ۸. تحلیل داده‌ها و مصورسازی (Chart.js BI)
+        // ==========================================
+        initOrUpdateCharts() {
+            if (typeof Chart === 'undefined') return;
+
+            const isDark = this.darkMode;
+            const textColor = isDark ? '#cbd5e1' : '#334155';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)';
+
+            // ۱. نمودار دسته‌بندی موضوعی (Doughnut)
+            const catCounts = {};
+            this.news.forEach(n => {
+                catCounts[n.category] = (catCounts[n.category] || 0) + 1;
+            });
+            const catLabels = Object.keys(catCounts);
+            const catData = Object.values(catCounts);
+
+            const ctxCat = document.getElementById('chartCategory');
+            if (ctxCat) {
+                if (this.charts.category) this.charts.category.destroy();
+                this.charts.category = new Chart(ctxCat, {
+                    type: 'doughnut',
+                    data: {
+                        labels: catLabels,
+                        datasets: [{
+                            data: catData,
+                            backgroundColor: ['#ef4444', '#06b6d4', '#f59e0b', '#10b981', '#8b5cf6', '#3b82f6', '#64748b'],
+                            borderWidth: 2,
+                            borderColor: isDark ? '#1e293b' : '#ffffff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Vazirmatn' } } }
+                        }
+                    }
+                });
+            }
+
+            // ۲. نمودار استان‌های پرتنش (Horizontal Bar)
+            const provCounts = {};
+            this.news.forEach(n => {
+                if (n.province && n.province !== 'نامشخص' && n.province !== 'ستادی / ملی') {
+                    provCounts[n.province] = (provCounts[n.province] || 0) + 1;
+                }
+            });
+            const sortedProv = Object.entries(provCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+            const provLabels = sortedProv.map(p => p[0]);
+            const provData = sortedProv.map(p => p[1]);
+
+            const ctxProv = document.getElementById('chartProvinces');
+            if (ctxProv) {
+                if (this.charts.province) this.charts.province.destroy();
+                this.charts.province = new Chart(ctxProv, {
+                    type: 'bar',
+                    data: {
+                        labels: provLabels,
+                        datasets: [{
+                            label: 'تعداد اخبار ثبت‌شده',
+                            data: provData,
+                            backgroundColor: '#059669',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: { grid: { color: gridColor }, ticks: { color: textColor } },
+                            y: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Vazirmatn' } } }
+                        }
+                    }
+                });
+            }
+
+            // ۳. نمودار سرمایه‌های زیست‌محیطی تحت تنش (Bar)
+            const assetCounts = {};
+            this.news.forEach(n => {
+                if (n.environmental_asset && n.environmental_asset !== 'نامشخص') {
+                    assetCounts[n.environmental_asset] = (assetCounts[n.environmental_asset] || 0) + 1;
+                }
+            });
+            const sortedAssets = Object.entries(assetCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            const ctxAsset = document.getElementById('chartAssets');
+            if (ctxAsset) {
+                if (this.charts.asset) this.charts.asset.destroy();
+                this.charts.asset = new Chart(ctxAsset, {
+                    type: 'bar',
+                    data: {
+                        labels: sortedAssets.map(a => a[0]),
+                        datasets: [{
+                            label: 'رویدادهای بحرانی متناظر',
+                            data: sortedAssets.map(a => a[1]),
+                            backgroundColor: '#d97706',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: textColor, font: { family: 'Vazirmatn' } } },
+                            y: { grid: { color: gridColor }, ticks: { color: textColor } }
+                        }
+                    }
+                });
+            }
+
+            // ۴. نمودار رویکرد رسانه‌ها نسبت به سازمان (Bar)
+            const agencyStance = {};
+            this.news.forEach(n => {
+                if (!agencyStance[n.agency]) {
+                    agencyStance[n.agency] = { critical: 0, neutral: 0, positive: 0 };
+                }
+                if (n.doe_stance === 'critical_of_doe') agencyStance[n.agency].critical++;
+                else if (n.doe_stance === 'positive_doe') agencyStance[n.agency].positive++;
+                else agencyStance[n.agency].neutral++;
+            });
+
+            const topAgencies = Object.keys(agencyStance).slice(0, 7);
+            const ctxStance = document.getElementById('chartStanceAgency');
+            if (ctxStance) {
+                if (this.charts.stance) this.charts.stance.destroy();
+                this.charts.stance = new Chart(ctxStance, {
+                    type: 'bar',
+                    data: {
+                        labels: topAgencies,
+                        datasets: [
+                            {
+                                label: 'انتقادی / مطالبه‌گر',
+                                data: topAgencies.map(a => agencyStance[a].critical),
+                                backgroundColor: '#f43f5e',
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'بی‌طرف / گزارشی',
+                                data: topAgencies.map(a => agencyStance[a].neutral),
+                                backgroundColor: '#94a3b8',
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'مثبت / تبیینی',
+                                data: topAgencies.map(a => agencyStance[a].positive),
+                                backgroundColor: '#10b981',
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: textColor, font: { family: 'Vazirmatn' } } }
+                        },
+                        scales: {
+                            x: { stacked: true, grid: { display: false }, ticks: { color: textColor, font: { family: 'Vazirmatn' } } },
+                            y: { stacked: true, grid: { color: gridColor }, ticks: { color: textColor } }
+                        }
+                    }
+                });
+            }
+        },
+
+        // ==========================================
+        // ۹. توابع کمکی اطلس و اتاق وضعیت قرمز
+        // ==========================================
+        get topProvincesList() {
+            const counts = {};
+            this.news.forEach(n => {
+                if (n.province && n.province !== 'نامشخص' && n.province !== 'ستادی / ملی') {
+                    counts[n.province] = (counts[n.province] || 0) + 1;
+                }
+            });
+            return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 10);
+        },
+
+        get atlasAssetsStats() {
+            const counts = {};
+            this.news.forEach(n => {
+                if (n.environmental_asset && n.environmental_asset !== 'نامشخص') {
+                    counts[n.environmental_asset] = (counts[n.environmental_asset] || 0) + 1;
+                }
+            });
+            return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+        },
+
+        get criticalNews() {
+            return this.news.filter(n => n.severity === 'critical');
+        },
+
+        get criticStanceNews() {
+            return this.news.filter(n => n.doe_stance === 'critical_of_doe');
         }
     }));
 });
