@@ -2,7 +2,7 @@
  * ============================================================================
  * سامانه ملی فرماندهی، دیده‌بانی و هوش مصنوعی محیط زیست ایران
  * فایل: app.js — مدیریت وضعیت (State)، تحلیل داده، BI و ۴ موتور هوش مصنوعی
- * نسخه SRS: 1.0 | اسکیما داده: 7.0 | ویژه ریاست سازمان حفاظت محیط زیست
+ * نسخه SRS: 1.1 (مجهز به Gemini 3.8 Flash + کشف خودکار مدل‌های فعال گوگل)
  * ============================================================================
  */
 
@@ -15,9 +15,14 @@
 
 const AI_CONFIG = Object.freeze({
   storageKey: "doe_gemini_api_key_v5",
-  model: "gemini-2.0-flash",
-  endpoint:
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+  model: "gemini-3.8-flash",
+  fallbackModels: [
+    "gemini-3.8-flash",
+    "gemini-2.5-flash",
+    "gemini-2.5-pro",
+    "gemini-1.5-flash",
+  ],
+  baseUrl: "https://generativelanguage.googleapis.com/v1beta/models",
   timeoutMs: 30000,
   generation: {
     temperature: 0.65,
@@ -779,7 +784,7 @@ function doeCommandApp() {
     },
 
     // ========================================================================
-    // §8 — مدیریت کلید API و ۴ موتور هوش مصنوعی (Gemini 2.0 Flash)
+    // §8 — مدیریت کلید API و ۴ موتور هوش مصنوعی (Gemini 3.8 Flash + Auto-Fallback)
     // SRS Ref: FR-APP06..FR-APP10, FR-AI01..FR-AI04, §6.1, §6.2
     // ========================================================================
 
@@ -824,7 +829,34 @@ function doeCommandApp() {
     },
 
     /**
-     * فراخوانی مستقیم Google Gemini 2.0 Flash از مرورگر با Timeout=30s (§6.1)
+     * استعلام خودکار فهرست مدل‌های فعال از سرور گوگل در صورت تغییر نام مدل‌ها در آینده
+     */
+    async discoverAvailableGeminiModel(apiKey) {
+      try {
+        const res = await fetch(
+          `${AI_CONFIG.baseUrl}?key=${encodeURIComponent(apiKey)}`
+        );
+        if (!res.ok) return null;
+        const data = await res.json();
+        const models = (data.models || []).filter(
+          (m) =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes("generateContent")
+        );
+        // اولویت با مدل‌های flash و سپس pro
+        const preferred =
+          models.find((m) => m.name.includes("3.8-flash")) ||
+          models.find((m) => m.name.includes("flash")) ||
+          models.find((m) => m.name.includes("pro")) ||
+          models[0];
+        return preferred ? preferred.name.replace(/^models\//, "") : null;
+      } catch (_) {
+        return null;
+      }
+    },
+
+    /**
+     * فراخوانی هوشمند Google Gemini (نسخه 3.8 Flash با سوئیچ خودکار بین مدل‌ها)
      */
     async callGeminiAPI(userPrompt) {
       const apiKey = localStorage.getItem(AI_CONFIG.storageKey);
@@ -835,13 +867,17 @@ function doeCommandApp() {
         );
       }
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), AI_CONFIG.timeoutMs);
+      const candidateModels = [...AI_CONFIG.fallbackModels];
+      let lastError = null;
 
-      try {
-        const response = await fetch(
-          `${AI_CONFIG.endpoint}?key=${encodeURIComponent(apiKey)}`,
-          {
+      for (let i = 0; i < candidateModels.length; i++) {
+        const modelName = candidateModels[i];
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), AI_CONFIG.timeoutMs);
+        const url = `${AI_CONFIG.baseUrl}/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+        try {
+          const response = await fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             signal: controller.signal,
@@ -858,34 +894,56 @@ function doeCommandApp() {
               generationConfig: AI_CONFIG.generation,
               safetySettings: AI_CONFIG.safetySettings,
             }),
+          });
+
+          clearTimeout(timeoutId);
+
+          if (!response.ok) {
+            const errJson = await response.json().catch(() => ({}));
+            const msg =
+              errJson?.error?.message ||
+              `خطای ارتباط با سرور Gemini (کد ${response.status})`;
+
+            const isModelUnavailable =
+              response.status === 404 ||
+              msg.includes("no longer available") ||
+              msg.includes("not found") ||
+              msg.includes("not supported");
+
+            if (isModelUnavailable) {
+              lastError = new Error(msg);
+              // اگر به آخرین مدل لیست رسیدیم، به صورت زنده مدل فعال حساب کاربر را از گوگل بپرس
+              if (i === candidateModels.length - 1) {
+                const discovered = await this.discoverAvailableGeminiModel(apiKey);
+                if (discovered && !candidateModels.includes(discovered)) {
+                  candidateModels.push(discovered);
+                }
+              }
+              continue;
+            }
+            throw new Error(msg);
           }
-        );
 
-        if (!response.ok) {
-          const errJson = await response.json().catch(() => ({}));
-          const msg =
-            errJson?.error?.message || `خطای ارتباط با سرور Gemini (کد ${response.status})`;
-          throw new Error(msg);
-        }
+          const result = await response.json();
+          const text =
+            result?.candidates?.[0]?.content?.parts
+              ?.map((p) => p.text || "")
+              .join("\n") || "";
 
-        const result = await response.json();
-        const text =
-          result?.candidates?.[0]?.content?.parts
-            ?.map((p) => p.text || "")
-            .join("\n") || "";
-
-        if (!text.trim()) {
-          throw new Error("پاسخی از مدل هوش مصنوعی دریافت نشد.");
+          if (!text.trim()) {
+            throw new Error("پاسخی از مدل هوش مصنوعی دریافت نشد.");
+          }
+          return text;
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (err.name === "AbortError") {
+            throw new Error("مهلت زمانی پاسخگویی هوش مصنوعی (۳۰ ثانیه) به پایان رسید.");
+          }
+          lastError = err;
         }
-        return text;
-      } catch (err) {
-        if (err.name === "AbortError") {
-          throw new Error("مهلت زمانی پاسخگویی هوش مصنوعی (۳۰ ثانیه) به پایان رسید.");
-        }
-        throw err;
-      } finally {
-        clearTimeout(timeoutId);
       }
+
+      throw lastError || new Error("خطا در ارتباط با سرویس هوش مصنوعی Gemini.");
     },
 
     /**
