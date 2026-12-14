@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <!-- =========================================================================
+       §1 — متاتگ‌ها، فونت وزیرمتن و وابستگی‌های CDN (FR-UI01, FR-UI10)
+       ========================================================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سامانه ملی فرماندهی، دیده‌بانی و هوش مصنوعی محیط زیست ایران</title>
+  <meta name="description" content="داشبورد اختصاصی معاون رئیس‌جمهور و رئیس سازمان حفاظت محیط زیست کشور" />
+
+  <!-- فونت رسمی وزیرمتن (FR-UI01) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+  <!-- Tailwind CSS CDN با پشتیبانی از Dark Mode کلاسی (FR-UI02, FR-UI10) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            doe: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- کتابخانه‌های تحلیلی و رندرینگ از CDN (FR-UI10) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.1/marked.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.363.0/dist/umd/lucide.min.js"></script>
+
+  <!-- استایل‌های اختصاصی، انیمیشن پالس و سربرگ چاپ رسمی (FR-APP10, NFR-U05) -->
+  <style>
+    [x-cloak] { display: none !important; }
+    body { font-family: 'Vazirmatn', Tahoma, sans-serif; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* استایل اختصاصی چاپ بولتن و نامه‌های اداری با سربرگ رسمی دولت (NFR-U05) */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-document, #printable-document * { visibility: visible; }
+      #printable-document {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        margin: 0;
+        padding: 18mm;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+
+<body
+  x-data="doeCommandApp()"
+  x-init="initApp()"
+  @keydown.alt.1.window.prevent="switchTab('command')"
+  @keydown.alt.2.window.prevent="switchTab('bi')"
+  @keydown.alt.3.window.prevent="switchTab('atlas')"
+  @keydown.alt.4.window.prevent="switchTab('redroom')"
+  :class="darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-100 text-slate-800'"
+  class="min-h-screen transition-colors duration-200 selection:bg-emerald-600 selection:text-white"
+>
+
+  <!-- =========================================================================
+       §2 — اعلان شناور (Toast Notification)
+       ========================================================================= -->
+  <div
+    x-cloak
+    x-show="toast.show"
+    x-transition.opacity.duration.300ms
+    class="fixed bottom-5 left-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-2xl border text-sm font-semibold no-print"
+    :class="toast.type === 'error'
+      ? 'bg-red-900/95 text-red-100 border-red-700'
+      : 'bg-emerald-900/95 text-emerald-100 border-emerald-700'"
+  >
+    <span x-text="toast.message"></span>
+  </div>
+
+  <!-- =========================================================================
+       §3 — هدر عالی فرماندهی و وضعیت DEFCON (FR-UI04, §5.3)
+       ========================================================================= -->
+  <header class="sticky top-0 z-30 border-b backdrop-blur-md bg-gradient-to-l from-emerald-950 via-slate-900 to-slate-950 text-white border-emerald-800/60 shadow-xl no-print">
+    <div class="max-w-[1600px] mx-auto px-4 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- نشان سازمان و عنوان سامانه -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600/20 border border-emerald-400/40 flex items-center justify-center shadow-inner shrink-0">
+            <i data-lucide="shield-alert" class="w-7 h-7 text-emerald-400"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold tracking-wide px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                ویژه معاون رئیس‌جمهور و رئیس سازمان
+              </span>
+              <span class="text-xs text-slate-400 hidden sm:inline">|</span>
+              <span class="text-xs text-amber-300 font-medium hidden sm:inline">طبقه‌بندی: مدیریتی - زنده</span>
+            </div>
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-white mt-0.5">
+              سامانه ملی فرماندهی، دیده‌بانی و هوش مصنوعی محیط زیست ایران
+            </h1>
+          </div>
+        </div>
+
+        <!-- نشان زنده DEFCON و دکمه‌های عملیات عالی -->
+        <div class="flex items-center flex-wrap gap-2.5">
+          <!-- DEFCON Badge (§5.3) -->
+          <div
+            class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold shadow-sm"
+            :class="defcon.badgeClass"
+            title="سطح آماده‌باش ملی بر اساس تعداد بحران‌های قرمز ۲۴ ساعت اخیر"
+          >
+            <span class="w-2.5 h-2.5 rounded-full" :class="defcon.dotClass"></span>
+            <span x-text="defcon.code"></span>
+            <span class="opacity-70">|</span>
+            <span x-text="defcon.title"></span>
+          </div>
+
+          <!-- زمان آخرین رصد -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs text-slate-300">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>آخرین رصد:</span>
+            <strong class="text-white font-bold" x-text="data.last_updated || 'در حال دریافت...'"></strong>
+          </div>
+
+          <!-- دکمه تولید بولتن محرمانه هیئت دولت (FR-AI01) -->
+          <button
+            @click="generateCabinetBulletin()"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 transition"
+          >
+            <i data-lucide="file-Spreadsheet" class="w-4 h-4"></i>
+            <span>بولتن ۲۴ ساعته هیئت دولت</span>
+          </button>
+
+          <!-- دکمه دستیار هوشمند چت (FR-AI04) -->
+          <button
+            @click="openCopilot()"
+            class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 transition"
+          >
+            <i data-lucide="bot" class="w-4 h-4"></i>
+            <span>همکار هوش مصنوعی (Co-Pilot)</span>
+          </button>
+
+          <!-- خروجی اکسل CSV (FR-APP05) -->
+          <button
+            @click="exportCSV()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition"
+            title="دریافت فایل اکسل (CSV با UTF-8 BOM)"
+          >
+            <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+            <span class="hidden md:inline">خروجی اکسل</span>
+          </button>
+
+          <!-- تنظیم کلید هوش مصنوعی Gemini (FR-APP06) -->
+          <button
+            @click="openApiKeyModal()"
+            class="flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-semibold transition"
+            :class="apiKeyModal.hasKey
+              ? 'bg-emerald-950/80 border-emerald-600/60 text-emerald-300 hover:bg-emerald-900'
+              : 'bg-rose-950/80 border-rose-600/70 text-rose-200 hover:bg-rose-900 animate-pulse'"
+            title="تنظیم کلید ارتباط با هوش مصنوعی Gemini"
+          >
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span x-text="apiKeyModal.hasKey ? 'هوش مصنوعی فعال' : 'تنظیم کلید AI'"></span>
+          </button>
+
+          <!-- تغییر حالت شب / روز (FR-UI02) -->
+          <button
+            @click="toggleDarkMode()"
+            class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 transition"
+            title="تغییر حالت نمایش (تاریک / روشن)"
+          >
+            <i x-show="!darkMode" data-lucide="moon" class="w-4 h-4"></i>
+            <i x-show="darkMode" data-lucide="sun" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       §4 — بدنه اصلی سامانه
+       ========================================================================= -->
+  <main class="max-w-[1600px] mx-auto px-4 lg:px-8 py-6 space-y-6 no-print">
+
+    <!-- ۴.۱ وضعیت خطا در دریافت داده (FR-UI08) -->
+    <div
+      x-cloak
+      x-show="error"
+      class="p-6 rounded-2xl bg-red-50 dark:bg-red-950/50 border-2 border-red-500/60 flex flex-col sm:flex-row items-center justify-between gap-4"
+    >
+      <div class="flex items-center gap-3">
+        <i data-lucide="alert-octagon" class="w-8 h-8 text-red-600 dark:text-red-400 shrink-0"></i>
+        <div>
+          <h2 class="font-extrabold text-base text-red-900 dark:text-red-200">خطا در برقراری ارتباط با پایگاه داده خبری</h2>
+          <p class="text-sm text-red-700 dark:text-red-300 mt-0.5" x-text="error"></p>
+        </div>
+      </div>
+      <button
+        @click="fetchData()"
+        class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold shadow transition shrink-0"
+      >
+        تلاش مجدد برای دریافت داده
+      </button>
+    </div>
+
+    <!-- ۴.۲ اسکلتی بارگذاری اولیه (Skeleton Loader - FR-UI07) -->
+    <div x-show="loading" class="space-y-6 animate-pulse">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <template x-for="i in 6" :key="i">
+          <div class="h-28 rounded-2xl bg-slate-300 dark:bg-slate-800"></div>
+        </template>
+      </div>
+      <div class="h-16 rounded-2xl bg-slate-300 dark:bg-slate-800"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <template x-for="j in 6" :key="j">
+          <div class="h-56 rounded-2xl bg-slate-300 dark:bg-slate-800"></div>
+        </template>
+      </div>
+    </div>
+
+    <!-- ۴.۳ محتوای اصلی پس از بارگذاری -->
+    <div x-cloak x-show="!loading" class="space-y-6">
+
+      <!-- =====================================================================
+           §5 — شش کارت شاخص کلیدی عملکرد (6 KPI Cards - FR-UI05)
+           ===================================================================== -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <!-- KPI 1: کل اخبار پالایش‌شده -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold">
+            <span>کل اخبار محیط زیست</span>
+            <i data-lucide="database" class="w-4 h-4 text-emerald-500"></i>
+          </div>
+          <div class="my-2 text-3xl font-black text-slate-900 dark:text-white" x-text="data.statistics?.total || 0"></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">پالایش از ۲۳ فید رسمی کشور</div>
+        </div>
+
+        <!-- KPI 2: رصد ۲۴ ساعت اخیر -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 font-semibold">
+            <span>اخبار ۲۴ ساعت اخیر</span>
+            <i data-lucide="radio" class="w-4 h-4 text-sky-500"></i>
+          </div>
+          <div class="my-2 text-3xl font-black text-sky-600 dark:text-sky-400" x-text="data.statistics?.last_24h || 0"></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">بروزرسانی خودکار هر ۲ ساعت</div>
+        </div>
+
+        <!-- KPI 3: هشدارهای قرمز / بحرانی (پالسینگ قرمز طبق FR-UI05) -->
+        <div
+          @click="switchTab('redroom')"
+          class="cursor-pointer p-4 rounded-2xl bg-red-50/90 dark:bg-red-950/40 border-2 border-red-500/70 shadow-sm flex flex-col justify-between hover:scale-[1.01] transition"
+        >
+          <div class="flex items-center justify-between text-xs text-red-700 dark:text-red-300 font-bold">
+            <span>وضعیت قرمز (بحرانی)</span>
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-red-600"></span>
+            </span>
+          </div>
+          <div class="my-2 text-3xl font-black text-red-600 dark:text-red-400" x-text="data.statistics?.critical_count || 0"></div>
+          <div class="text-[11px] text-red-700 dark:text-red-300 font-medium">امتیاز تهدید بالای ۶۰ (کلیک کنید)</div>
+        </div>
+
+        <!-- KPI 4: وضعیت نارنجی / هشدار -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-amber-400/50 dark:border-amber-600/40 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-amber-700 dark:text-amber-400 font-semibold">
+            <span>وضعیت نارنجی (هشدار)</span>
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div class="my-2 text-3xl font-black text-amber-600 dark:text-amber-400" x-text="data.statistics?.warning_count || 0"></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">نیازمند پایش ادارات کل استانی</div>
+        </div>
+
+        <!-- KPI 5: نرخ نقد رسانه‌ای سازمان -->
+        <div
+          @click="switchTab('redroom')"
+          class="cursor-pointer p-4 rounded-2xl bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-800/60 shadow-sm flex flex-col justify-between hover:scale-[1.01] transition"
+        >
+          <div class="flex items-center justify-between text-xs text-rose-700 dark:text-rose-300 font-semibold">
+            <span>نرخ نقد و مطالبه رسانه</span>
+            <i data-lucide="megaphone" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <div class="my-2 flex items-baseline gap-2">
+            <span class="text-3xl font-black text-rose-600 dark:text-rose-400" x-text="criticismRate + '%'"></span>
+            <span class="text-xs text-slate-500" x-text="'(' + (data.statistics?.stance_breakdown?.critical_of_doe || 0) + ' خبر)'"></span>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">آماده صدور جوابیه روابط عمومی</div>
+        </div>
+
+        <!-- KPI 6: کانون بحران اول کشور -->
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-emerald-950 text-white border border-emerald-700/50 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-xs text-emerald-300 font-bold">
+            <span>کانون بحران اول روز</span>
+            <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px]" x-text="data.statistics?.top_crisis_province || 'ملی'"></span>
+          </div>
+          <p class="my-1.5 text-xs font-bold leading-relaxed line-clamp-2 text-slate-100" x-text="data.statistics?.top_crisis_title || 'وضعیت پایدار'"></p>
+          <div class="text-[10px] text-emerald-300/90">اولویت اول دستور ریاست سازمان</div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           §6 — نوار ناوبری ۴ تب اصلی فرماندهی (FR-UI03, NFR-U04)
+           ===================================================================== -->
+      <nav class="flex flex-wrap items-center justify-between gap-3 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            @click="switchTab('command')"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition"
+            :class="activeTab === 'command'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+          >
+            <span>📡 میز فرماندهی و رصد زنده</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] bg-black/20" x-text="filteredNews.length"></span>
+          </button>
+
+          <button
+            @click="switchTab('bi')"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition"
+            :class="activeTab === 'bi'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+          >
+            <span>📊 داشبورد هوش تجاری (BI)</span>
+          </button>
+
+          <button
+            @click="switchTab('atlas')"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition"
+            :class="activeTab === 'atlas'
+              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'"
+          >
+            <span>🗺️ اطلس کانون‌های ملی و استان‌ها</span>
+          </button>
+
+          <button
+            @click="switchTab('redroom')"
+            class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition"
+            :class="activeTab === 'redroom'
+              ? 'bg-red-600 text-white shadow-md shadow-red-600/30'
+              : 'text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40'"
+          >
+            <span>🚨 اتاق وضعیت قرمز و انتقادات</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] bg-red-800/30" x-text="criticalNews.length + criticStanceNews.length"></span>
+          </button>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2 text-[11px] text-slate-400 pl-2">
+          <span>میانبر صفحه‌کلید:</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border dark:border-slate-700">Alt+1</kbd>
+          <span>تا</span>
+          <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border dark:border-slate-700">Alt+4</kbd>
+        </div>
+      </nav>
+
+      <!-- =====================================================================
+           §7 — تب ۱: میز فرماندهی و رصد زنده (FR-APP02, FR-APP03, §8 Tab 1)
+           ===================================================================== -->
+      <section x-show="activeTab === 'command'" class="space-y-5">
+
+        <!-- نوار ۷ فیلتر موازی پیشرفته -->
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <!-- ردیف اول فیلتر: تب‌های ۵ معاونت تخصصی -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button
+              @click="filters.category = 'all'"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition"
+              :class="filters.category === 'all'
+                ? 'bg-slate-900 dark:bg-emerald-600 text-white'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'"
+            >
+              همه معاونت‌های سازمان
+            </button>
+            <template x-for="(meta, key) in data.category_meta" :key="key">
+              <button
+                @click="filters.category = key"
+                class="px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition flex items-center gap-2 border"
+                :class="filters.category === key
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow'
+                  : 'bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100'"
+              >
+                <span class="w-2 h-2 rounded-full" :style="'background-color:' + meta.color"></span>
+                <span x-text="meta.label"></span>
+                <span class="text-[10px] opacity-75" x-text="'(' + (data.statistics?.category_breakdown?.[key] || 0) + ')'"></span>
+              </button>
+            </template>
+          </div>
+
+          <!-- ردیف دوم فیلتر: جستجوی زنده (Debounce 300ms) + ۵ لیست کشویی موازی -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <!-- ۱. جستجوی زنده -->
+            <div class="lg:col-span-2 relative">
+              <input
+                type="text"
+                x-model="searchInput"
+                @input.debounce.300ms="filters.search = searchInput.trim()"
+                placeholder="جستجو در عنوان، خلاصه خبر یا نام خبرگزاری..."
+                class="w-full pr-9 pl-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              />
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5"></i>
+            </div>
+
+            <!-- ۲. فیلتر ۳۱ استان -->
+            <select
+              x-model="filters.province"
+              class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="all">همه استان‌ها (۳۱ استان + ستادی)</option>
+              <template x-for="prov in provincesList" :key="prov">
+                <option :value="prov" x-text="prov"></option>
+              </template>
+            </select>
+
+            <!-- ۳. فیلتر ۱۰ کانون استراتژیک ملی -->
+            <select
+              x-model="filters.asset"
+              class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="all">همه کانون‌های استراتژیک ملی (۱۰ کانون)</option>
+              <template x-for="asset in assetsList" :key="asset">
+                <option :value="asset" x-text="asset"></option>
+              </template>
+            </select>
+
+            <!-- ۴. فیلتر جهت‌گیری رسانه -->
+            <select
+              x-model="filters.stance"
+              class="px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="all">همه جهت‌گیری‌های رسانه</option>
+              <option value="critical_of_doe">🔴 منتقد / مطالبه‌گر از سازمان</option>
+              <option value="positive_action">🟢 همسو / بازتاب عملکرد مثبت</option>
+              <option value="neutral_report">⚪ گزارش خبری خنثی</option>
+            </select>
+
+            <!-- ۵. فیلتر سطح بحران و خبرگزاری -->
+            <div class="flex items-center gap-2">
+              <select
+                x-model="filters.severity"
+                class="w-1/2 px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                <option value="all">همه سطوح</option>
+                <option value="critical">🚨 بحرانی</option>
+                <option value="warning">⚠️ هشدار</option>
+                <option value="normal">✅ عادی</option>
+              </select>
+
+              <select
+                x-model="filters.agency"
+                class="w-1/2 px-2.5 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              >
+                <option value="all">همه منابع</option>
+                <template x-for="ag in agenciesList" :key="ag">
+                  <option :value="ag" x-text="ag"></option>
+                </template>
+              </select>
+            </div>
+          </div>
+
+          <!-- نوار وضعیت فیلترهای فعال -->
+          <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-100 dark:border-slate-800">
+            <span class="text-slate-500 dark:text-slate-400">
+              نمایش <strong class="text-emerald-600 dark:text-emerald-400" x-text="filteredNews.length"></strong> خبر از مجموع <span x-text="data.news?.length || 0"></span> خبر پالایش‌شده
+            </span>
+            <button
+              x-show="hasActiveFilters"
+              @click="resetFilters()"
+              class="text-rose-600 dark:text-rose-400 font-bold hover:underline flex items-center gap-1"
+            >
+              <span>پاک کردن همه فیلترها</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- وضعیت بدون نتیجه (Empty State - FR-UI09) -->
+        <div
+          x-show="filteredNews.length === 0"
+          class="p-12 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-3"
+        >
+          <p class="text-base font-extrabold text-slate-700 dark:text-slate-200">هیچ خبری با ترکیب فیلترهای انتخابی یافت نشد.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">پیشنهاد می‌شود برخی از فیلترهای استان، کانون ملی یا عبارت جستجو را تغییر دهید.</p>
+          <button
+            @click="resetFilters()"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+          >
+            بازنشانی تمام فیلترها
+          </button>
+        </div>
+
+        <!-- گرید کارت‌های خبری (§8 Tab 1) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <template x-for="article in filteredNews" :key="article.id">
+            <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+              <!-- نوار رنگی سطح بحران در بالای کارت -->
+              <div class="h-1.5 w-full" :class="getSeverityMeta(article.severity).barClass"></div>
+
+              <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                  <!-- ردیف تگ‌های بالای کارت: امتیاز تهدید + استان + جهت رسانه -->
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <!-- Badge امتیاز تهدید -->
+                      <span
+                        class="px-2 py-0.5 rounded-lg text-[11px] font-black border"
+                        :class="getSeverityMeta(article.severity).badgeClass"
+                        x-text="'تهدید: ' + article.crisis_score + '/100'"
+                      ></span>
+                      <!-- تگ استان -->
+                      <span
+                        @click="filterByProvince(article.province)"
+                        class="cursor-pointer px-2 py-0.5 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-100"
+                        x-text="'📍 ' + article.province"
+                      ></span>
+                    </div>
+
+                    <!-- Badge جهت رسانه -->
+                    <span
+                      class="px-2 py-0.5 rounded-lg text-[10px] font-bold"
+                      :class="getStanceMeta(article.stance).badgeClass"
+                      x-text="getStanceMeta(article.stance).label"
+                    ></span>
+                  </div>
+
+                  <!-- نوار پیشرفت گرافیکی امتیاز تهدید -->
+                  <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div
+                      class="h-full rounded-full transition-all duration-300"
+                      :class="getSeverityMeta(article.severity).barClass"
+                      :style="'width:' + article.crisis_score + '%'"
+                    ></div>
+                  </div>
+
+                  <!-- تگ معاونت تخصصی و کانون استراتژیک ملی -->
+                  <div class="flex items-center gap-1.5 flex-wrap text-[11px]">
+                    <span
+                      class="px-2 py-0.5 rounded-md font-bold"
+                      :style="getCategoryStyle(article.category)"
+                      x-text="getCategoryLabel(article.category)"
+                    ></span>
+                    <template x-if="article.strategic_asset">
+                      <span
+                        @click="filterByAsset(article.strategic_asset)"
+                        class="cursor-pointer px-2 py-0.5 rounded-md font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30"
+                        x-text="'🎯 ' + article.strategic_asset"
+                      ></span>
+                    </template>
+                  </div>
+
+                  <!-- عنوان و خلاصه خبر -->
+                  <h3 class="font-extrabold text-sm leading-snug text-slate-900 dark:text-slate-100">
+                    <a :href="article.link" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition" x-text="article.title"></a>
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2" x-text="article.summary"></p>
+                </div>
+
+                <!-- فوتر کارت: منبع، تاریخ شمسی و دکمه‌های دستور هوش مصنوعی -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                  <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <span class="font-bold text-slate-700 dark:text-slate-300" x-text="'🗞️ ' + article.agency + ' (' + article.section + ')'"></span>
+                    <span dir="ltr" x-text="article.jalali_date"></span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <button
+                      @click="generateProvincialOrder(article)"
+                      class="px-2 py-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 hover:text-white text-emerald-700 dark:text-emerald-300 border border-emerald-600/30 text-[11px] font-bold transition text-center"
+                    >
+                      ⚡ دستور استانی
+                    </button>
+                    <button
+                      @click="generateMediaResponse(article)"
+                      class="px-2 py-1.5 rounded-lg bg-rose-600/10 hover:bg-rose-600 hover:text-white text-rose-700 dark:text-rose-300 border border-rose-600/30 text-[11px] font-bold transition text-center"
+                    >
+                      🎙️ جوابیه رسانه
+                    </button>
+                    <a
+                      :href="article.link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-bold transition text-center"
+                    >
+                      🔗 اصل خبر
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </template>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           §8 — تب ۲: داشبورد هوش تجاری (BI Dashboard - FR-APP04, §8 Tab 2)
+           ===================================================================== -->
+      <section x-show="activeTab === 'bi'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-extrabold text-sm mb-4 text-slate-800 dark:text-slate-100">۱. توزیع موضوعی اخبار به تفکیک ۵ معاونت تخصصی سازمان</h3>
+          <div class="h-72 relative"><canvas id="chartCategory"></canvas></div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-extrabold text-sm mb-4 text-slate-800 dark:text-slate-100">۲. ده استان پرتنش زیست‌محیطی کشور</h3>
+          <div class="h-72 relative"><canvas id="chartProvinces"></canvas></div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-extrabold text-sm mb-4 text-slate-800 dark:text-slate-100">۳. فراوانی اخبار در ۱۰ کانون استراتژیک ملی</h3>
+          <div class="h-72 relative"><canvas id="chartAssets"></canvas></div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="font-extrabold text-sm mb-4 text-slate-800 dark:text-slate-100">۴. تحلیل جهت‌گیری رسانه‌ها و سهم خبرگزاری‌ها</h3>
+          <div class="h-72 relative"><canvas id="chartStanceAgency"></canvas></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           §9 — تب ۳: اطلس کانون‌های ملی و استان‌ها (§8 Tab 3)
+           ===================================================================== -->
+      <section x-show="activeTab === 'atlas'" class="space-y-6">
+        <!-- کارت‌های ۱۰ کانون استراتژیک ملی -->
+        <div class="space-y-3">
+          <h2 class="text-base font-black text-slate-900 dark:text-white">🎯 وضعیت زنده ۱۰ کانون استراتژیک زیست‌محیطی کشور</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            <template x-for="item in atlasAssetsStats" :key="item.name">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-extrabold text-xs text-slate-900 dark:text-white" x-text="item.name"></h3>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" x-text="item.count + ' خبر'"></span>
+                  </div>
+                  <div class="mt-2 text-[11px] text-slate-500">
+                    <span>بالاترین ضریب تهدید: </span>
+                    <strong class="text-red-600 dark:text-red-400" x-text="item.maxScore + '/100'"></strong>
+                  </div>
+                  <p class="mt-2 text-xs text-slate-600 dark:text-slate-400 line-clamp-2" x-text="item.latestTitle"></p>
+                </div>
+                <button
+                  @click="filterByAsset(item.name)"
+                  class="w-full py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-600 hover:text-white text-xs font-bold transition"
+                >
+                  مشاهده پرونده در میز فرماندهی
+                </button>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- خلاصه ۱۰ استان پرتنش با Progress Bar -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h2 class="text-base font-black text-slate-900 dark:text-white">🗺️ رده‌بندی استان‌های دارای بیشترین رخداد زیست‌محیطی</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <template x-for="prov in topProvincesList" :key="prov.name">
+              <div
+                @click="filterByProvince(prov.name)"
+                class="cursor-pointer p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 transition space-y-1.5"
+              >
+                <div class="flex items-center justify-between text-xs font-bold">
+                  <span x-text="'استان ' + prov.name"></span>
+                  <span class="text-emerald-600 dark:text-emerald-400" x-text="prov.count + ' گزارش خبری'"></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-emerald-600 rounded-full" :style="'width:' + prov.percent + '%'"></div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           §10 — تب ۴: اتاق وضعیت قرمز و انتقادات رسانه‌ای (§8 Tab 4)
+           ===================================================================== -->
+      <section x-show="activeTab === 'redroom'" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- ستون اول: بحران‌های قرمز (severity = critical) -->
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-red-600 text-white font-black text-sm flex items-center justify-between">
+            <span>🚨 پرونده‌های وضعیت قرمز (ضریب تهدید ≥ ۶۰)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-black/25 text-xs" x-text="criticalNews.length + ' مورد'"></span>
+          </div>
+          <template x-for="art in criticalNews" :key="'crit-' + art.id">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-red-500/60 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-red-600 dark:text-red-400" x-text="'امتیاز تهدید: ' + art.crisis_score + ' | 📍 ' + art.province"></span>
+                <span class="text-slate-400" x-text="art.agency + ' - ' + art.jalali_date"></span>
+              </div>
+              <h4 class="font-extrabold text-sm text-slate-900 dark:text-white" x-text="art.title"></h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2" x-text="art.summary"></p>
+              <div class="flex items-center gap-2 pt-1">
+                <button
+                  @click="generateProvincialOrder(art)"
+                  class="flex-1 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition"
+                >
+                  ⚡ صدور دستور فوری به مدیرکل استان
+                </button>
+                <a :href="art.link" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">مشاهده خبر</a>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <!-- ستون دوم: انتقادات و مطالبات رسانه‌ای (stance = critical_of_doe) -->
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-rose-700 text-white font-black text-sm flex items-center justify-between">
+            <span>📡 رصد انتقادات و مطالبات رسانه‌ای از سازمان</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-black/25 text-xs" x-text="criticStanceNews.length + ' مورد'"></span>
+          </div>
+          <template x-for="art in criticStanceNews" :key="'stance-' + art.id">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-rose-500/50 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-rose-600 dark:text-rose-400" x-text="'رسانه منتقد: ' + art.agency + ' | 📍 ' + art.province"></span>
+                <span class="text-slate-400" x-text="art.jalali_date"></span>
+              </div>
+              <h4 class="font-extrabold text-sm text-slate-900 dark:text-white" x-text="art.title"></h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 line-clamp-2" x-text="art.summary"></p>
+              <div class="flex items-center gap-2 pt-1">
+                <button
+                  @click="generateMediaResponse(art)"
+                  class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition"
+                >
+                  🎙️ تدوین جوابیه رسمی مرکز روابط عمومی
+                </button>
+                <a :href="art.link" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">مشاهده خبر</a>
+              </div>
+            </div>
+          </template>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       §11 — مودال اسناد رسمی هوش مصنوعی با سربرگ دولت و قابلیت چاپ (FR-APP10)
+       ========================================================================= -->
+  <div
+    x-cloak
+    x-show="aiModal.open"
+    class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+  >
+    <div class="bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl border border-slate-300 dark:border-slate-700 shadow-2xl overflow-hidden my-8">
+      <!-- نوار ابزار بالای مودال (در چاپ مخفی می‌شود) -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 class="font-black text-sm" x-text="aiModal.title"></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            x-show="!aiModal.loading && aiModal.rawText"
+            @click="copyDocument()"
+            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700"
+          >
+            📋 کپی متن سند
+          </button>
+          <button
+            x-show="!aiModal.loading && aiModal.rawText"
+            @click="printDocument()"
+            class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold"
+          >
+            🖨️ چاپ رسمی / PDF با سربرگ
+          </button>
+          <button @click="aiModal.open = false" class="p-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-xs">✕</button>
+        </div>
+      </div>
+
+      <!-- بخش قابل چاپ با سربرگ رسمی جمهوری اسلامی ایران (NFR-U05) -->
+      <div id="printable-document" class="p-6 sm:p-10 max-h-[78vh] overflow-y-auto space-y-6">
+        <div class="border-b-2 border-slate-800 dark:border-slate-300 pb-4 flex items-center justify-between">
+          <div class="space-y-1">
+            <div class="text-xs font-bold">جمهوری اسلامی ایران</div>
+            <div class="text-base font-black">ریاست جمهوری — سازمان حفاظت محیط زیست</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400" x-text="aiModal.subtitle"></div>
+          </div>
+          <div class="text-left text-xs space-y-1">
+            <div>شماره سند: <strong x-text="aiModal.docNumber"></strong></div>
+            <div>تاریخ: <strong x-text="data.last_updated"></strong></div>
+            <div>طبقه‌بندی: <strong>محرمانه / فوری</strong></div>
+          </div>
+        </div>
+
+        <!-- وضعیت در حال تولید توسط Gemini -->
+        <div x-show="aiModal.loading" class="py-12 text-center space-y-3 no-print">
+          <div class="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-sm font-bold">موتور هوش مصنوعی (Gemini 2.0 Flash) در حال نگارش سند رسمی است...</p>
+        </div>
+
+        <!-- نمایش خطا -->
+        <div x-show="aiModal.error" class="p-4 rounded-xl bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-200 text-xs font-bold" x-text="aiModal.error"></div>
+
+        <!-- متن رندرشده با Marked.js (FR-APP09) -->
+        <div
+          x-show="!aiModal.loading && !aiModal.error"
+          class="prose prose-sm dark:prose-invert max-w-none leading-8 text-justify"
+          x-html="aiModal.contentHtml"
+        ></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       §12 — مودال دستیار هوشمند چت (AI Co-Pilot - FR-AI04)
+       ========================================================================= -->
+  <div
+    x-cloak
+    x-show="copilotModal.open"
+    class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print"
+  >
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl border border-slate-300 dark:border-slate-700 shadow-2xl flex flex-col h-[82vh] overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-l from-emerald-900 to-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-black text-sm">🤖 دستیار هوشمند شخص رئیس سازمان (AI Co-Pilot)</h3>
+          <p class="text-[11px] text-emerald-300">متصل به پایگاه داده زنده اخبار روز محیط زیست کشور (RAG)</p>
+        </div>
+        <button @click="copilotModal.open = false" class="p-1.5 rounded-xl bg-white/10 hover:bg-rose-600 text-xs">✕</button>
+      </div>
+
+      <!-- ۴ دکمه پرامپت آماده طبق FR-AI04 -->
+      <div class="p-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
+        <button @click="sendCopilotPrompt('وضعیت امروز دریاچه ارومیه را تحلیل کن')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0 hover:border-emerald-500">🌊 وضعیت امروز دریاچه ارومیه را تحلیل کن</button>
+        <button @click="sendCopilotPrompt('بحرانی‌ترین استان هفته را معرفی کن')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0 hover:border-emerald-500">🔥 بحرانی‌ترین استان هفته را معرفی کن</button>
+        <button @click="sendCopilotPrompt('پیشنهاد دستورکار جلسه شورای عالی را آماده کن')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0 hover:border-emerald-500">📋 پیشنهاد دستورکار جلسه شورای عالی</button>
+        <button @click="sendCopilotPrompt('رسانه‌های منتقد امروز کدام‌اند؟')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold shrink-0 hover:border-emerald-500">📡 رسانه‌های منتقد امروز کدام‌اند؟</button>
+      </div>
+
+      <!-- تاریخچه گفتگو -->
+      <div class="flex-1 p-5 overflow-y-auto space-y-4">
+        <template x-for="(msg, idx) in copilotModal.messages" :key="idx">
+          <div :class="msg.role === 'user' ? 'text-left' : 'text-right'">
+            <div
+              class="inline-block max-w-[88%] p-4 rounded-2xl text-xs leading-7 text-right"
+              :class="msg.role === 'user'
+                ? 'bg-emerald-600 text-white font-bold'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700'"
+              x-html="msg.html"
+            ></div>
+          </div>
+        </template>
+        <div x-show="copilotModal.loading" class="text-xs text-emerald-600 dark:text-emerald-400 font-bold animate-pulse">
+          در حال تحلیل پایگاه داده خبری و تدوین پاسخ استراتژیک...
+        </div>
+      </div>
+
+      <!-- ورودی سوال آزاد -->
+      <form @submit.prevent="sendCopilotPrompt()" class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+        <input
+          type="text"
+          x-model="copilotModal.query"
+          placeholder="سوال یا دستور تحلیلی خود را بنویسید..."
+          class="flex-1 px-4 py-2.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        />
+        <button
+          type="submit"
+          :disabled="copilotModal.loading"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition"
+        >
+          ارسال و تحلیل
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       §13 — مودال تنظیم کلید Gemini API در مرورگر (FR-APP06, NFR-S01)
+       ========================================================================= -->
+  <div
+    x-cloak
+    x-show="apiKeyModal.open"
+    class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 no-print"
+  >
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl border border-slate-300 dark:border-slate-700 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-base">🔑 تنظیم کلید امن هوش مصنوعی (Gemini API)</h3>
+        <button @click="apiKeyModal.open = false" class="text-slate-400 hover:text-rose-500">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+        طبق الزام امنیتی <strong>NFR-S01</strong>، کلید API صرفاً در حافظه مرورگر شما (<code>localStorage</code> با کلید <code>doe_gemini_api_key_v5</code>) ذخیره شده و هرگز به گیت‌هاب ارسال نمی‌شود.
+      </p>
+      <input
+        type="password"
+        dir="ltr"
+        x-model="apiKeyModal.keyInput"
+        placeholder="AIzaSy..."
+        class="w-full px-4 py-2.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono"
+      />
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button
+          @click="clearApiKey()"
+          class="px-3.5 py-2 rounded-xl bg-rose-600/10 text-rose-600 text-xs font-bold hover:bg-rose-600 hover:text-white transition"
+        >
+          حذف کلید
+        </button>
+        <button
+          @click="saveApiKey()"
+          class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition"
+        >
+          ذخیره در مرورگر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- بارگذاری مغز فرانت‌اند و موتورهای هوش مصنوعی (فایل ۵: app.js) -->
+  <script src="app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.7/dist/cdn.min.js"></script>
+</body>
