@@ -1,0 +1,90 @@
+# ==============================================================================
+# §1 — مشخصات خط لوله اتوماسیون رصد محیط زیست کشور (SRS §7.1, NFR-R04)
+# ==============================================================================
+name: سامانه رصد خودکار محیط زیست کشور
+
+on:
+  schedule:
+    # اجرا در دقیقه ۱۵ هر ۲ ساعت شبانه‌روز (NFR-R04)
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+    # امکان اجرای دستی فوری از تب Actions در گیت‌هاب
+
+# جلوگیری از تداخل اجراهای همزمان و حفظ اجرای جاری (§7.1)
+concurrency:
+  group: "news-update"
+  cancel-in-progress: false
+
+# اصل حداقل دسترسی امنیتی: صرفاً مجوز نوشتن در فایل‌های ریپو (NFR-S03)
+permissions:
+  contents: write
+
+env:
+  TZ: "Asia/Tehran"
+  PYTHONIOENCODING: "utf-8"
+
+# ==============================================================================
+# §2 — مراحل اجرایی پایپ‌لاین (Jobs & Steps)
+# ==============================================================================
+jobs:
+  monitor-and-publish:
+    name: رصد ۲۳ خبرگزاری و بروزرسانی پایگاه داده
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # ۱. دریافت کدهای مخزن (Checkout)
+      - name: 📥 دریافت فایل‌های مخزن
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # ۲. راه‌اندازی مفسر Python 3.12 با کش وابستگی‌ها (NFR-C03)
+      - name: 🐍 راه‌اندازی Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      # ۳. نصب کتابخانه‌های مورد نیاز از requirements.txt
+      - name: 📦 نصب وابستگی‌های پردازش فارسی و RSS
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # ۴. اجرای موتور هوشمند رصد و پالایش (agent.py)
+      - name: 🤖 اجرای موتور رصد و تحلیل (agent.py)
+        run: python agent.py
+
+      # ۵. اعتبارسنجی اسکیما و استخراج وضعیت بحران برای پیام Commit (AC-02, §7.1)
+      - name: 🔍 اعتبارسنجی JSON و سنجش سطح بحران
+        id: meta
+        run: |
+          python - << 'EOF'
+          import json, os, sys
+          with open("news_data.json", "r", encoding="utf-8") as f:
+              data = json.load(f)
+          assert data.get("schema_version") == "7.0", "نسخه اسکیما نامعتبر است"
+          assert isinstance(data.get("news"), list), "آرایه اخبار نامعتبر است"
+          stats = data.get("statistics", {})
+          crit = int(stats.get("critical_count", 0))
+          updated = data.get("last_updated", "")
+          msg = f"🚨 بحران [{crit} مورد قرمز] | {updated}" if crit > 0 else f"🌿 رصد [{updated}]"
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"commit_msg={msg}\n")
+          print(f"✅ اعتبارسنجی موفق: {msg}")
+          EOF
+
+      # ۶. ثبت تغییرات و انتشار خودکار روی GitHub Pages CDN (§7.1, AC-03)
+      - name: 🚀 ثبت پایگاه داده جدید و انتشار در GitHub Pages
+        run: |
+          git config --local user.name "DOE-AI-Monitor[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news_data.json
+          if git diff --staged --quiet; then
+            echo "ℹ️ تغییری در اخبار رخ نداده است."
+          else
+            git commit -m "${{ steps.meta.outputs.commit_msg }}"
+            git pull --rebase origin "${GITHUB_ref_name:-main}" || true
+            git push
+          fi
