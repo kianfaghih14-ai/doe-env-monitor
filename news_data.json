@@ -1,23 +1,23 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/09/24 09:20",
-  "generated_at": 1797313849,
+  "last_updated": "1405/09/24 11:30",
+  "generated_at": 1797321608,
   "statistics": {
     "total": 92,
-    "last_24h": 32,
+    "last_24h": 29,
     "critical_count": 0,
     "warning_count": 0,
     "normal_count": 92,
     "category_breakdown": {
-      "human_env": 24,
+      "human_env": 25,
       "natural_env": 19,
       "marine_env": 22,
-      "protection_legal": 9,
+      "protection_legal": 8,
       "education_governance": 18
     },
     "top_provinces": {
-      "تهران": 44,
-      "اصفهان": 16,
+      "تهران": 43,
+      "اصفهان": 17,
       "کرمان": 3,
       "اردبیل": 3,
       "کهگیلویه و بویراحمد": 2,
@@ -42,8 +42,8 @@
     },
     "agency_breakdown": {
       "مهر": 23,
-      "ایمنا": 21,
-      "همشهری": 12,
+      "ایمنا": 22,
+      "همشهری": 11,
       "ایرنا": 10,
       "خبرآنلاین": 8,
       "صداوسیما": 8,
@@ -82,6 +82,22 @@
     }
   },
   "news": [
+    {
+      "id": "9aea82d5420e4ecd9e7d832f51b2e81a",
+      "title": "آلودگی هوای اصفهان، امروز سه شنبه 24 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
+      "summary": "شاخص کیفیت هوای اصفهان امروز _سه شنبه بیست وچهارم آذر_ با عدد 53 در وضعیت قابل قبول ثبت شد.",
+      "link": "https://www.imna.ir/news/1027842/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D8%B3%D9%87-%D8%B4%D9%86%D8%A8%D9%87-%DB%B2%DB%B4-%D8%A2%D8%B0%D8%B1-%D8%AC%D8%AF%D9%88%D9%84-%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%87%D9%88%D8%A7",
+      "agency": "ایمنا",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "اصفهان",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1797319548,
+      "jalali_date": "1405/09/24 10:55"
+    },
     {
       "id": "a8a5c4ea365033b8b478cc3f1178ca2c",
       "title": "تمرکز آلودگی هوا در کلانشهرها | یاسوج و گچساران از وضعیت خطرناک خارج شدند",
@@ -1329,22 +1345,6 @@
       "severity": "normal",
       "timestamp": 1796723930,
       "jalali_date": "1405/09/17 13:28"
-    },
-    {
-      "id": "c7c27d3f1e9075a96e776bc8ce95760a",
-      "title": "دستگیری 3 شکارچی غیرمجاز پرندگان و کشف شکار و سلاح + تصاویر",
-      "summary": "فرمانده یگان حفاظت محیط زیست خوزستان از دستگیری چند متخلف شکار و صید غیرمجاز و کشف سلاح ، تور، پرندگان زنده و لاشه شکار خبر داد.",
-      "link": "https://www.hamshahrionline.ir/news/1092823/%D8%AF%D8%B3%D8%AA%DA%AF%DB%8C%D8%B1%DB%8C-%DB%B3-%D8%B4%DA%A9%D8%A7%D8%B1%DA%86%DB%8C-%D8%BA%DB%8C%D8%B1%D9%85%D8%AC%D8%A7%D8%B2-%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86-%D9%88-%DA%A9%D8%B4%D9%81-%D8%B4%DA%A9%D8%A7%D8%B1-%D9%88-%D8%B3%D9%84%D8%A7%D8%AD-%D8%AA%D8%B5%D8%A7%D9%88%DB%8C%D8%B1",
-      "agency": "همشهری",
-      "section": "محیط زیست",
-      "category": "protection_legal",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1796720567,
-      "jalali_date": "1405/09/17 12:32"
     },
     {
       "id": "ec59353073404e37c37627f6595702f9",
