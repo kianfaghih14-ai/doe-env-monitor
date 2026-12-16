@@ -1,24 +1,24 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/09/25 10:31",
-  "generated_at": 1797404500,
+  "last_updated": "1405/09/25 12:32",
+  "generated_at": 1797411756,
   "statistics": {
-    "total": 83,
-    "last_24h": 7,
+    "total": 80,
+    "last_24h": 5,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 83,
+    "normal_count": 80,
     "category_breakdown": {
-      "human_env": 25,
+      "human_env": 24,
       "natural_env": 18,
-      "marine_env": 21,
+      "marine_env": 19,
       "protection_legal": 6,
       "education_governance": 13
     },
     "top_provinces": {
       "تهران": 35,
-      "اصفهان": 17,
-      "کهگیلویه و بویراحمد": 3,
+      "اصفهان": 16,
+      "کهگیلویه و بویراحمد": 2,
       "بوشهر": 2,
       "کرمان": 2,
       "اردبیل": 2,
@@ -28,7 +28,7 @@
       "مازندران": 1
     },
     "strategic_assets": {
-      "زاینده‌رود و تالاب گاوخونی": 9,
+      "زاینده‌رود و تالاب گاوخونی": 8,
       "دریای خزر و میانکاله": 4,
       "تالاب هورالعظیم و خوزستان": 3,
       "جنگل‌های بلوط زاگرس": 1,
@@ -38,13 +38,13 @@
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 1,
-      "neutral_report": 82
+      "neutral_report": 79
     },
     "agency_breakdown": {
-      "ایمنا": 21,
+      "ایمنا": 20,
       "مهر": 20,
       "ایرنا": 14,
-      "همشهری": 11,
+      "همشهری": 9,
       "خبرآنلاین": 7,
       "ایسنا": 5,
       "اطلاعات": 3,
@@ -81,6 +81,22 @@
     }
   },
   "news": [
+    {
+      "id": "c322b87c52d1745bce4b6dfb627547de",
+      "title": "آلودگی هوای اصفهان، امروز چهارشنبه 25 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
+      "summary": "شاخص کیفیت هوای اصفهان امروز _چهارشنبه بیست وپنجم آذر _ با عدد 130 در وضعیت ناسالم برای گروه های حساس ثبت شد.",
+      "link": "https://www.imna.ir/news/1028125/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%DA%86%D9%87%D8%A7%D8%B1%D8%B4%D9%86%D8%A8%D9%87-%DB%B2%DB%B5-%D8%A2%D8%B0%D8%B1-%D8%AC%D8%AF%D9%88%D9%84-%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%87%D9%88%D8%A7",
+      "agency": "ایمنا",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "اصفهان",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1797410590,
+      "jalali_date": "1405/09/25 12:13"
+    },
     {
       "id": "a7fcf7b960e42567ef9278106763e780",
       "title": "فیلم| ثبت حضور دو گونه قو در تالاب ها و آب بندان های گیلان",
@@ -1090,22 +1106,6 @@
       "jalali_date": "1405/09/20 14:15"
     },
     {
-      "id": "6e7ff7a6adadc2ca1ba87a47a8258ea1",
-      "title": "موج جدید بارش ها وارد کشور می شود",
-      "summary": "یک کارشناس هواشناسی گفت: براساس الگوی نقشه های هواشناسی، از نیمه دوم هفته آینده موج جدید بارش ها به ویژه از سمت نیمه غربی و سواحل شمالی وارد کشور می شود.",
-      "link": "https://www.hamshahrionline.ir/news/1093481/%D9%85%D9%88%D8%AC-%D8%AC%D8%AF%DB%8C%D8%AF-%D8%A8%D8%A7%D8%B1%D8%B4-%D9%87%D8%A7-%D9%88%D8%A7%D8%B1%D8%AF-%DA%A9%D8%B4%D9%88%D8%B1-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
-      "agency": "همشهری",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "ستادی / ملی",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1796977977,
-      "jalali_date": "1405/09/20 12:02"
-    },
-    {
       "id": "43328de3e0e593fd218904bad4e2753e",
       "title": "آلودگی هوای اصفهان، امروز جمعه 20 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
       "summary": "شاخص کیفیت هوای اصفهان امروز _جمعه بیستم آذر_ با عدد 53 در وضعیت قابل قبول ثبت شد.",
@@ -1136,22 +1136,6 @@
       "severity": "normal",
       "timestamp": 1796969028,
       "jalali_date": "1405/09/20 09:33"
-    },
-    {
-      "id": "5452d9d08bd997e9367a503cc3fc3082",
-      "title": "هوای پاک بیشتر مناطق ایران را فرا گرفت | یاسوج با شاخص 500 در وضعیت خطرناک",
-      "summary": "کیفیت هوای کشور در شبانه روز گذشته به طور محسوسی بهبود یافت و بخش بزرگی از مناطق ایران هوای پاک تا قابل قبول داشتند.",
-      "link": "https://www.hamshahrionline.ir/news/1093392/%D9%87%D9%88%D8%A7%DB%8C-%D9%BE%D8%A7%DA%A9-%D8%A8%DB%8C%D8%B4%D8%AA%D8%B1-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%B1%D8%A7-%D9%81%D8%B1%D8%A7-%DA%AF%D8%B1%D9%81%D8%AA-%DB%8C%D8%A7%D8%B3%D9%88%D8%AC-%D8%A8%D8%A7-%D8%B4%D8%A7%D8%AE%D8%B5-%DB%B5%DB%B0%DB%B0-%D8%AF%D8%B1",
-      "agency": "همشهری",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "کهگیلویه و بویراحمد",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 18,
-      "severity": "normal",
-      "timestamp": 1796921839,
-      "jalali_date": "1405/09/19 20:27"
     },
     {
       "id": "9dd9db59020478fff383106a857d7202",
@@ -1314,22 +1298,6 @@
       "jalali_date": "1405/09/17 18:37"
     },
     {
-      "id": "e5005b01d78d4416a36307d7c8cc0783",
-      "title": "وزارت نیرو؛ متعهد به تامین 18 میلیون مترمکعب حقابه گاوخونی",
-      "summary": "مدیرکل مدیریت بحران استانداری اصفهان گفت: بر اساس تابلوی منابع و مصارف آب زاینده رود در سال جاری، وزارت نیرو تامین 18 میلیون مترمکعب از حقابه قانونی تالاب را پیش بینی کرده که قرار است میزان باقی مانده در ماه های آینده و مطابق برنامه توزیع آب اختصاص یابد.",
-      "link": "https://www.imna.ir/news/1026167/%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D9%86%DB%8C%D8%B1%D9%88-%D9%85%D8%AA%D8%B9%D9%87%D8%AF-%D8%A8%D9%87-%D8%AA%D8%A3%D9%85%DB%8C%D9%86-%DB%B1%DB%B8-%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86-%D9%85%D8%AA%D8%B1%D9%85%DA%A9%D8%B9%D8%A8-%D8%AD%D9%82%D8%A7%D8%A8%D9%87-%DA%AF%D8%A7%D9%88%D8%AE%D9%88%D9%86%DB%8C",
-      "agency": "ایمنا",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "اصفهان",
-      "strategic_asset": "زاینده‌رود و تالاب گاوخونی",
-      "stance": "neutral_report",
-      "crisis_score": 22,
-      "severity": "normal",
-      "timestamp": 1796736751,
-      "jalali_date": "1405/09/17 17:02"
-    },
-    {
       "id": "01521ecfec03052f1c1b772fd745529b",
       "title": "دستگیری شکارچیان غیرمجاز در خوزستان/ 5 محمیه در تالاب هورالعظیم تخریب شد/ عکس",
       "summary": "فرمانده یگان حفاظت محیط زیست خوزستان از دستگیری چند متخلف شکار و صید غیرمجاز و کشف سلاح ، تور، پرندگان زنده و لاشه شکار خبر داد.",
@@ -1344,22 +1312,6 @@
       "severity": "normal",
       "timestamp": 1796731740,
       "jalali_date": "1405/09/17 15:39"
-    },
-    {
-      "id": "9932befe65ddeb3f9639bc742e607cdf",
-      "title": "آلودگی هوای اصفهان، امروز سه شنبه 17 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
-      "summary": "شاخص کیفیت هوای اصفهان امروز _سه شنبه هفدهم آذر _ با عدد 86 در وضعیت قابل قبول ثبت شد.",
-      "link": "https://www.imna.ir/news/1026040/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D8%B3%D9%87-%D8%B4%D9%86%D8%A8%D9%87-%DB%B1%DB%B7-%D8%A2%D8%B0%D8%B1-%D8%AC%D8%AF%D9%88%D9%84-%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%87%D9%88%D8%A7",
-      "agency": "ایمنا",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "اصفهان",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1796723930,
-      "jalali_date": "1405/09/17 13:28"
     },
     {
       "id": "70a09c5c981b812c4b2c5242d58641d1",
