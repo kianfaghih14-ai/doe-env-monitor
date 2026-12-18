@@ -1,22 +1,22 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/09/27 14:22",
-  "generated_at": 1797591142,
+  "last_updated": "1405/09/27 16:29",
+  "generated_at": 1797598771,
   "statistics": {
-    "total": 81,
+    "total": 80,
     "last_24h": 4,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 81,
+    "normal_count": 80,
     "category_breakdown": {
       "human_env": 23,
       "natural_env": 19,
-      "marine_env": 21,
+      "marine_env": 20,
       "protection_legal": 4,
       "education_governance": 14
     },
     "top_provinces": {
-      "تهران": 36,
+      "تهران": 35,
       "اصفهان": 17,
       "کهگیلویه و بویراحمد": 3,
       "بوشهر": 3,
@@ -39,14 +39,14 @@
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 0,
-      "neutral_report": 81
+      "neutral_report": 80
     },
     "agency_breakdown": {
       "ایمنا": 20,
       "ایرنا": 18,
       "مهر": 17,
       "همشهری": 10,
-      "خبرآنلاین": 7,
+      "خبرآنلاین": 6,
       "ایسنا": 5,
       "اطلاعات": 3,
       "باشگاه خبرنگاران": 1
@@ -1313,22 +1313,6 @@
       "severity": "normal",
       "timestamp": 1796896346,
       "jalali_date": "1405/09/19 13:22"
-    },
-    {
-      "id": "5b819f59efc3d8e8d1f3d7e7779950e9",
-      "title": "سدهای ایران جان گرفتند؛ اما 7 استان همچنان در بحران آب/ تداوم بحران در تهران، مشهد و اصفهان",
-      "summary": "جدیدترین آمار از ذخیره سازی 24.17 میلیارد مترمکعب و پرشدگی 46 درصد ظرفیت مخازن سدهای کشور حکایت دارد که نسبت به سال گذشته در همین مدت در سال گذشته 45 درصد افزایش ثبت کرده است.",
-      "link": "https://www.khabaronline.ir/news/2312923/%D8%B3%D8%AF%D9%87%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AC%D8%A7%D9%86-%DA%AF%D8%B1%D9%81%D8%AA%D9%86%D8%AF-%D8%A7%D9%85%D8%A7-%DB%B7-%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%D9%87%D9%85%DA%86%D9%86%D8%A7%D9%86-%D8%AF%D8%B1-%D8%A8%D8%AD%D8%B1%D8%A7%D9%86-%D8%A2%D8%A8-%D8%AA%D8%AF%D8%A7%D9%88%D9%85",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 18,
-      "severity": "normal",
-      "timestamp": 1796891580,
-      "jalali_date": "1405/09/19 12:03"
     },
     {
       "id": "70a09c5c981b812c4b2c5242d58641d1",
