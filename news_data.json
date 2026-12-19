@@ -1,54 +1,52 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/09/28 16:22",
-  "generated_at": 1797684774,
+  "last_updated": "1405/09/28 18:11",
+  "generated_at": 1797691296,
   "statistics": {
-    "total": 65,
-    "last_24h": 9,
+    "total": 58,
+    "last_24h": 11,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 65,
+    "normal_count": 58,
     "category_breakdown": {
-      "human_env": 20,
-      "natural_env": 15,
-      "marine_env": 17,
-      "protection_legal": 2,
-      "education_governance": 11
+      "human_env": 21,
+      "natural_env": 14,
+      "marine_env": 14,
+      "protection_legal": 1,
+      "education_governance": 8
     },
     "top_provinces": {
-      "تهران": 25,
-      "اصفهان": 16,
+      "تهران": 21,
+      "اصفهان": 15,
       "کهگیلویه و بویراحمد": 3,
       "بوشهر": 3,
+      "آذربایجان غربی": 2,
       "کرمان": 2,
+      "البرز": 1,
       "هرمزگان": 1,
-      "آذربایجان غربی": 1,
       "آذربایجان شرقی": 1,
-      "گیلان": 1,
-      "لرستان": 1
+      "گیلان": 1
     },
     "strategic_assets": {
-      "زاینده‌رود و تالاب گاوخونی": 7,
-      "دریای خزر و میانکاله": 4,
+      "زاینده‌رود و تالاب گاوخونی": 6,
       "دریاچه ارومیه": 3,
+      "دریای خزر و میانکاله": 3,
       "تالاب هورالعظیم و خوزستان": 2,
       "زیستگاه یوزپلنگ آسیایی": 1,
-      "جنگل‌های بلوط زاگرس": 1,
-      "خلیج فارس و تنگه هرمز": 1
+      "جنگل‌های بلوط زاگرس": 1
     },
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 0,
-      "neutral_report": 65
+      "neutral_report": 58
     },
     "agency_breakdown": {
-      "ایمنا": 20,
-      "مهر": 16,
+      "ایمنا": 18,
+      "مهر": 12,
       "ایرنا": 11,
       "همشهری": 8,
       "خبرآنلاین": 7,
-      "اطلاعات": 2,
-      "ایسنا": 1
+      "اطلاعات": 2
     },
     "top_crisis_title": "3 قلاده یوزپلنگ آسیایی در زیستگاه های میامی رویت شدند",
     "top_crisis_province": "ستادی / ملی"
@@ -81,6 +79,38 @@
     }
   },
   "news": [
+    {
+      "id": "d69fbc16cadaa50afb9aaad60d2e74ba",
+      "title": "آلودگی هوا در البرز؛ کودکان و بیماران تنفسی مراقب باشند",
+      "summary": "کرج _ از دوشنبه 30 آذر تا سه شنبه اول دی، پایداری جوی و تخلیه نامناسب آلاینده ها در البرز افزایش آلودگی هوا را به دنبال دارد و هواشناسی برای این شرایط هشدار زرد صادر کرده است.",
+      "link": "https://www.mehrnews.com/news/7047801/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%88-%D8%A8%DB%8C%D9%85%D8%A7%D8%B1%D8%A7%D9%86-%D8%AA%D9%86%D9%81%D8%B3%DB%8C-%D9%85%D8%B1%D8%A7%D9%82%D8%A8-%D8%A8%D8%A7%D8%B4%D9%86%D8%AF",
+      "agency": "مهر",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "البرز",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1797685864,
+      "jalali_date": "1405/09/28 16:41"
+    },
+    {
+      "id": "fd7de645c0fe070e169732708b3cbee7",
+      "title": "سلماس در صدر شهرهای آلوده | پیش بینی افزایش آلودگی هوا در کلانشهرها",
+      "summary": "بخش های گسترده ای از ایران در شبانه روز گذشته هوای پاک تا قابل قبول را تجربه کردند. با این حال چند کانون صنعتی و گردوغبار همچنان در وضعیت ناسالم قرار داشتند و سلماس در استان آذربایجان غربی با ثبت شاخص خطرناک 359 آلوده ترین شهر ایران شد.",
+      "link": "https://www.hamshahrionline.ir/news/1096015/%D8%B3%D9%84%D9%85%D8%A7%D8%B3-%D8%AF%D8%B1-%D8%B5%D8%AF%D8%B1-%D8%B4%D9%87%D8%B1%D9%87%D8%A7%DB%8C-%D8%A2%D9%84%D9%88%D8%AF%D9%87-%D9%BE%DB%8C%D8%B4-%D8%A8%DB%8C%D9%86%DB%8C-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%DA%A9%D9%84%D8%A7%D9%86%D8%B4%D9%87%D8%B1%D9%87%D8%A7",
+      "agency": "همشهری",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "آذربایجان غربی",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1797685582,
+      "jalali_date": "1405/09/28 16:36"
+    },
     {
       "id": "aa5339122c2bedb74316efc698b65678",
       "title": "افزایش دما و آلودگی هوا در راه تهران",
@@ -770,102 +800,6 @@
       "jalali_date": "1405/09/23 18:17"
     },
     {
-      "id": "c63f8e1cc06954c7098a214c92df2c5b",
-      "title": "پاسخ سنگین سپاه به ترامپ چه بود؟ | موج تازه افزایش تنش ها در منطقه در راه است؟",
-      "summary": "به فاصله اندکی از لفاظی تازه رییس جمهور آمریکا مبنی بر اینکه این کشور ممکن است وارد فاز نظامی تهاجمی علیه ایران شود، سپاه پاسداران ضربه سنگینی به پایگاه آمریکایی «علی السالم» کویت وارد کرد و یک نفتکش دیگر نیز در نزدیکی سواحل عمان دچار آتش سوزی شد.",
-      "link": "https://www.hamshahrionline.ir/news/1094545/%D9%BE%D8%A7%D8%B3%D8%AE-%D8%B3%D9%86%DA%AF%DB%8C%D9%86-%D8%B3%D9%BE%D8%A7%D9%87-%D8%A8%D9%87-%D8%AA%D8%B1%D8%A7%D9%85%D9%BE-%DA%86%D9%87-%D8%A8%D9%88%D8%AF-%D9%85%D9%88%D8%AC-%D8%AA%D8%A7%D8%B2%D9%87-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%AA%D9%86%D8%B4-%D9%87%D8%A7-%D8%AF%D8%B1",
-      "agency": "همشهری",
-      "section": "شهری و اجتماعی",
-      "category": "marine_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 19,
-      "severity": "normal",
-      "timestamp": 1797256980,
-      "jalali_date": "1405/09/23 17:33"
-    },
-    {
-      "id": "651c1b9863ca96de840d6e704d2f66d8",
-      "title": "گازگرفتگی؛ قاتل خاموش در روزهای سرد سال",
-      "summary": "جمعیت هلال احمر با هشدار درباره افزایش خطر مسمومیت با مونوکسیدکربن در فصل سرما، نسبت به رعایت نکات ایمنی در استفاده از وسایل گرمایشی و نصب صحیح دودکش ها تاکید کرد.",
-      "link": "https://www.isna.ir/news/1405092316025/%DA%AF%D8%A7%D8%B2%DA%AF%D8%B1%D9%81%D8%AA%DA%AF%DB%8C-%D9%82%D8%A7%D8%AA%D9%84-%D8%AE%D8%A7%D9%85%D9%88%D8%B4-%D8%AF%D8%B1-%D8%B1%D9%88%D8%B2%D9%87%D8%A7%DB%8C-%D8%B3%D8%B1%D8%AF-%D8%B3%D8%A7%D9%84",
-      "agency": "ایسنا",
-      "section": "اجتماعی و محیط زیست",
-      "category": "education_governance",
-      "province": "مازندران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797256777,
-      "jalali_date": "1405/09/23 17:29"
-    },
-    {
-      "id": "4fb6f5cace414a89e9498782d3c709fa",
-      "title": "اختصاص 500 میلیارد تومان برای تکمیل پروژه های عمرانی و زیرساختی نمین",
-      "summary": "استاندار اردبیل از اختصاص 500 میلیارد تومان اعتبار برای تکمیل پروژه های عمرانی و زیرساختی شهرستان نمین خبر داد و گفت: تکمیل تونل شمالی حیران، اجرای شبکه فاضلاب و احداث تصفیه خانه فاضلاب نمین از مهم ترین طرح های مورد حمایت در این شهرستان است.",
-      "link": "https://www.imna.ir/news/1027721/%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5-%DB%B5%DB%B0%DB%B0-%D9%85%DB%8C%D9%84%DB%8C%D8%A7%D8%B1%D8%AF-%D8%AA%D9%88%D9%85%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%DA%A9%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%88%DA%98%D9%87-%D9%87%D8%A7%DB%8C-%D8%B9%D9%85%D8%B1%D8%A7%D9%86%DB%8C-%D9%88-%D8%B2%DB%8C%D8%B1%D8%B3%D8%A7%D8%AE%D8%AA%DB%8C",
-      "agency": "ایمنا",
-      "section": "شهر و شهروند",
-      "category": "human_env",
-      "province": "اردبیل",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797255712,
-      "jalali_date": "1405/09/23 17:11"
-    },
-    {
-      "id": "0ba58a11ecb2cbaa42ec305d398898a8",
-      "title": "اسماعیل بقایی: نمی توان با توهمات نسخه امنیتی پیچید",
-      "summary": "سخنگوی وزارت خارجه نوشت: دبیر کل شورای همکاری خلیج فارس نمی تواند با «توهمات» پیشین برای امنیت منطقه ما نسخه ارایه دهد.",
-      "link": "https://www.mehrnews.com/news/7042536/%D8%AF%D8%A8%DB%8C%D8%B1%DA%A9%D9%84-%D8%B4%D9%88%D8%B1%D8%A7%DB%8C-%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C-%D8%AE%D9%84%DB%8C%D8%AC-%D9%81%D8%A7%D8%B1%D8%B3-%D9%86%D9%85%DB%8C-%D8%AA%D9%88%D8%A7%D9%86%D8%AF-%D8%A8%D8%A7-%D8%AA%D9%88%D9%87%D9%85%D8%A7%D8%AA-%D9%86%D8%B3%D8%AE%D9%87-%D8%A7%D9%85%D9%86%DB%8C%D8%AA%DB%8C",
-      "agency": "مهر",
-      "section": "استان‌ها",
-      "category": "marine_env",
-      "province": "تهران",
-      "strategic_asset": "خلیج فارس و تنگه هرمز",
-      "stance": "neutral_report",
-      "crisis_score": 22,
-      "severity": "normal",
-      "timestamp": 1797255614,
-      "jalali_date": "1405/09/23 17:10"
-    },
-    {
-      "id": "118e9bdbbab7a84158c6ea428114437b",
-      "title": "احداث شبکه روشنایی در ورودی پارک آموزشی حیات وحش صفه",
-      "summary": "مدیر منطقه 5 شهرداری اصفهان از احداث شبکه روشنایی در ورودی پارک آموزشی حیات وحش صفه با اعتباری بالغ بر یک میلیارد و 400 میلیون تومان خبر داد.",
-      "link": "https://www.imna.ir/news/1025913/%D8%A7%D8%AD%D8%AF%D8%A7%D8%AB-%D8%B4%D8%A8%DA%A9%D9%87-%D8%B1%D9%88%D8%B4%D9%86%D8%A7%DB%8C%DB%8C-%D8%AF%D8%B1-%D9%88%D8%B1%D9%88%D8%AF%DB%8C-%D9%BE%D8%A7%D8%B1%DA%A9-%D8%A2%D9%85%D9%88%D8%B2%D8%B4%DB%8C-%D8%AD%DB%8C%D8%A7%D8%AA-%D9%88%D8%AD%D8%B4-%D8%B5%D9%81%D9%87",
-      "agency": "ایمنا",
-      "section": "شهر و شهروند",
-      "category": "natural_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797255140,
-      "jalali_date": "1405/09/23 17:02"
-    },
-    {
-      "id": "ef575a066f8d9d3b40caba1f0e614208",
-      "title": "کشف 1500 لیتر گازوییل قاچاق در کرج",
-      "summary": "کرج _ فرمانده انتظامی کرج گفت: دو متهم در ارتباط با قاچاق یک هزار و 500 لیتر گازوییل فاقد مجوز قانونی دستگیر و به مرجع قضایی معرفی شدند.",
-      "link": "https://www.mehrnews.com/news/7042417/%DA%A9%D8%B4%D9%81-%DB%B1%DB%B5%DB%B0%DB%B0-%D9%84%DB%8C%D8%AA%D8%B1-%DA%AF%D8%A7%D8%B2%D9%88%D8%A6%DB%8C%D9%84-%D9%82%D8%A7%DA%86%D8%A7%D9%82-%D8%AF%D8%B1-%DA%A9%D8%B1%D8%AC",
-      "agency": "مهر",
-      "section": "اجتماعی",
-      "category": "protection_legal",
-      "province": "البرز",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797254551,
-      "jalali_date": "1405/09/23 16:52"
-    },
-    {
       "id": "cbf5a88259effb5824f252a9c060e5b3",
       "title": "پس از سال ها انتظار؛ آب به تالاب گاوخونی رسید | جزییات رهاسازی آب + تصاویر اختصاصی از گاخونی",
       "summary": "بعد از چند سال، بار دیگر تالاب گاوخونی در استان اصفهان پرآب شد. در روزهای اخیر، 5 میلیون مترمکعب آب برای تامین بخشی از آب این تالاب رهاسازی شد که با احتساب آزادسازی آب پشت برخی از بندها، جریان آب در گاوخونی به 12 میلیون مترمکعب رسید.",
@@ -930,22 +864,6 @@
       "jalali_date": "1405/09/23 11:12"
     },
     {
-      "id": "2d0b74cd2f23a8f87a75f546954dfda9",
-      "title": "«انصاری» نماینده ویژه ایران در کمیسیون منطقه ای کاهش سطح آب خزر شد",
-      "summary": "پزشکیان در حکمی رییس سازمان حفاظت محیط زیست را به عنوان نماینده عالی رتبه کشور در کمیسیون منطقه ای کاهش سطح آب دریای خزر معرفی کرد.",
-      "link": "https://www.mehrnews.com/news/7041191/%D8%A7%D9%86%D8%B5%D8%A7%D8%B1%DB%8C-%D9%86%D9%85%D8%A7%DB%8C%D9%86%D8%AF%D9%87-%D9%88%DB%8C%DA%98%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%AF%D8%B1-%DA%A9%D9%85%DB%8C%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D9%86%D8%B7%D9%82%D9%87-%D8%A7%DB%8C-%DA%A9%D8%A7%D9%87%D8%B4-%D8%B3%D8%B7%D8%AD-%D8%A2%D8%A8-%D8%AE%D8%B2%D8%B1",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "education_governance",
-      "province": "تهران",
-      "strategic_asset": "دریای خزر و میانکاله",
-      "stance": "neutral_report",
-      "crisis_score": 18,
-      "severity": "normal",
-      "timestamp": 1797159233,
-      "jalali_date": "1405/09/22 14:23"
-    },
-    {
       "id": "e08be561e3f80f37396107a5c4261c64",
       "title": "آلودگی هوای اصفهان، امروز یکشنبه 22 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
       "summary": "شاخص کیفیت هوای اصفهان امروز _یکشنبه بیست ودوم آذر_ با عدد 141 در وضعیت ناسالم برای گروه های حساس ثبت شد.",
@@ -962,22 +880,6 @@
       "jalali_date": "1405/09/22 12:40"
     },
     {
-      "id": "110d80e5c330ea6825fedf6f2da580ed",
-      "title": "رهاسازی مقطعی آب علاج گاوخونی نیست؛ تشدید تخریب اکولوژیک تالاب",
-      "summary": "اصفهان- تالاب بین المللی گاوخونی سال هاست در جدالی خاموش میان عدد حقابه روی کاغذ و واقعیت روی زمین، رو به احتضار است؛ تالابی که حق آب طبیعی اش در معادلات وزارت نیرو جایگاهی ندارد.",
-      "link": "https://www.mehrnews.com/news/7039972/%D8%B1%D9%87%D8%A7%D8%B3%D8%A7%D8%B2%DB%8C-%D9%85%D9%82%D8%B7%D8%B9%DB%8C-%D8%A2%D8%A8-%D8%B9%D9%84%D8%A7%D8%AC-%DA%AF%D8%A7%D9%88%D8%AE%D9%88%D9%86%DB%8C-%D9%86%DB%8C%D8%B3%D8%AA-%D8%AA%D8%B4%D8%AF%DB%8C%D8%AF-%D8%AA%D8%AE%D8%B1%DB%8C%D8%A8-%D8%A7%DA%A9%D9%88%D9%84%D9%88%DA%98%DB%8C%DA%A9-%D8%AA%D8%A7%D9%84%D8%A7%D8%A8",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "اصفهان",
-      "strategic_asset": "زاینده‌رود و تالاب گاوخونی",
-      "stance": "neutral_report",
-      "crisis_score": 22,
-      "severity": "normal",
-      "timestamp": 1797137136,
-      "jalali_date": "1405/09/22 08:15"
-    },
-    {
       "id": "7cad896f8885778b08224b83e426f23d",
       "title": "آیین نامه حفاظت از کوهستان تدوین می شود",
       "summary": "رییس سازمان حفاظت محیط زیست از تدوین آیین نامه حفاظت و بهره برداری پایدار از کوهستان با هدف مدیریت یکپارچه این زیست بوم ها خبر داد.",
@@ -992,22 +894,6 @@
       "severity": "normal",
       "timestamp": 1797084997,
       "jalali_date": "1405/09/21 17:46"
-    },
-    {
-      "id": "ce586c96a21568311f9504555369c2e7",
-      "title": "تدوین آیین نامه حفاظت از کوهستان",
-      "summary": "رییس سازمان حفاظت محیط زیست از تدوین آیین نامه حفاظت و بهره برداری پایدار از کوهستان با هدف مدیریت یکپارچه این زیست بوم ها خبر داد.",
-      "link": "https://www.mehrnews.com/news/7040274/%D8%AA%D8%AF%D9%88%DB%8C%D9%86-%D8%A2%DB%8C%DB%8C%D9%86-%D9%86%D8%A7%D9%85%D9%87-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%A7%D8%B2-%DA%A9%D9%88%D9%87%D8%B3%D8%AA%D8%A7%D9%86",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "education_governance",
-      "province": "ستادی / ملی",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1797083465,
-      "jalali_date": "1405/09/21 17:21"
     },
     {
       "id": "4712a8b8c9097635088cb7f1721fbcac",
