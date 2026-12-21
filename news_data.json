@@ -1,31 +1,31 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/09/30 16:36",
-  "generated_at": 1797858374,
+  "last_updated": "1405/09/30 18:29",
+  "generated_at": 1797865190,
   "statistics": {
-    "total": 65,
-    "last_24h": 10,
+    "total": 63,
+    "last_24h": 9,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 65,
+    "normal_count": 63,
     "category_breakdown": {
       "human_env": 25,
-      "natural_env": 18,
+      "natural_env": 16,
       "marine_env": 13,
       "protection_legal": 2,
       "education_governance": 7
     },
     "top_provinces": {
       "تهران": 21,
-      "اصفهان": 13,
-      "کهگیلویه و بویراحمد": 3,
+      "اصفهان": 12,
       "گیلان": 2,
       "البرز": 2,
       "کرمان": 2,
       "آذربایجان غربی": 2,
-      "بوشهر": 2,
+      "کهگیلویه و بویراحمد": 2,
       "فارس": 1,
-      "هرمزگان": 1
+      "هرمزگان": 1,
+      "بوشهر": 1
     },
     "strategic_assets": {
       "دریاچه ارومیه": 4,
@@ -39,14 +39,14 @@
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 1,
-      "neutral_report": 64
+      "neutral_report": 62
     },
     "agency_breakdown": {
       "مهر": 19,
       "ایمنا": 14,
-      "ایرنا": 10,
-      "همشهری": 9,
       "خبرآنلاین": 9,
+      "ایرنا": 9,
+      "همشهری": 8,
       "اطلاعات": 3,
       "باشگاه خبرنگاران": 1
     },
@@ -81,6 +81,22 @@
     }
   },
   "news": [
+    {
+      "id": "e6f0b12deeaabd0fec25f02938324f95",
+      "title": "نصف جهان امسال 16 روز هوای پاک نفس کشید؛ افزایش 55 درصدی روزهای سالم",
+      "summary": "اصفهان- کارشناس مسیول کیفیت هوای اداره آزمایشگاه های محیط زیست استان اصفهان از افزایش 55 درصدی روزهای هوای پاک و سالم کلانشهر اصفهان در 9 ماه سال جاری خبرداد.",
+      "link": "https://www.mehrnews.com/news/7050020/%D9%86%D8%B5%D9%81-%D8%AC%D9%87%D8%A7%D9%86-%D8%A7%D9%85%D8%B3%D8%A7%D9%84-%DB%B1%DB%B6-%D8%B1%D9%88%D8%B2-%D9%87%D9%88%D8%A7%DB%8C-%D9%BE%D8%A7%DA%A9-%D9%86%D9%81%D8%B3-%DA%A9%D8%B4%DB%8C%D8%AF-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%DB%B5%DB%B5-%D8%AF%D8%B1%D8%B5%D8%AF%DB%8C-%D8%B1%D9%88%D8%B2%D9%87%D8%A7%DB%8C",
+      "agency": "مهر",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "ستادی / ملی",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 8,
+      "severity": "normal",
+      "timestamp": 1797858812,
+      "jalali_date": "1405/09/30 16:43"
+    },
     {
       "id": "92113920b7b415f8f71fb20694d39aa7",
       "title": "حفاظت از جنگل ها روی میز دولت | عارف به محیط زیست مهلت دو ماهه داد",
@@ -930,38 +946,6 @@
       "jalali_date": "1405/09/25 19:04"
     },
     {
-      "id": "06edfcf64c2d04ceb07174332dd267b2",
-      "title": "احیای گوزن زرد ایرانی در زیستگاه های منتخب کشور",
-      "summary": "رییس گروه پستانداران دفتر حفاظت و مدیریت حیات وحش سازمان حفاظت محیط زیست از اجرای برنامه های مطالعاتی، حفاظتی و تکثیر برای احیای جمعیت گوزن زرد ایرانی خبر داد.",
-      "link": "https://www.mehrnews.com/news/7044982/%D8%A7%D8%AD%DB%8C%D8%A7%DB%8C-%DA%AF%D9%88%D8%B2%D9%86-%D8%B2%D8%B1%D8%AF-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D8%B2%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87-%D9%87%D8%A7%DB%8C-%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%DA%A9%D8%B4%D9%88%D8%B1",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "natural_env",
-      "province": "بوشهر",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1797433083,
-      "jalali_date": "1405/09/25 18:28"
-    },
-    {
-      "id": "d35ebbbddb90e0fcc3d9e34194746032",
-      "title": "«حواصیل» در چهل ستون اصفهان فرود آمد + فیلم",
-      "summary": "اصفهان - ایرنا - حضور یک قطعه پرنده حواصیل در مجموعه جهانی چهل ستون اصفهان، بار دیگر ظرفیت های طبیعی این باغ تاریخی و پیشینه آن به عنوان زیستگاهی برای پرندگان را مورد توجه قرار داده است؛ اتفاقی که به گفته مدیر پایگاه میراث جهانی چهل ستون می تواند زمینه ساز توجه بیشتر به احیای تنوع زیستی در این مجموعه باشد.",
-      "link": "https://www.irna.ir/news/86351956/%D8%AD%D9%88%D8%A7%D8%B5%DB%8C%D9%84-%D8%AF%D8%B1-%DA%86%D9%87%D9%84-%D8%B3%D8%AA%D9%88%D9%86-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D9%81%D8%B1%D9%88%D8%AF-%D8%A2%D9%85%D8%AF",
-      "agency": "ایرنا",
-      "section": "محیط زیست",
-      "category": "natural_env",
-      "province": "اصفهان",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1797432476,
-      "jalali_date": "1405/09/25 18:17"
-    },
-    {
       "id": "c322b87c52d1745bce4b6dfb627547de",
       "title": "آلودگی هوای اصفهان، امروز چهارشنبه 25 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
       "summary": "شاخص کیفیت هوای اصفهان امروز _چهارشنبه بیست وپنجم آذر _ با عدد 130 در وضعیت ناسالم برای گروه های حساس ثبت شد.",
@@ -1024,22 +1008,6 @@
       "severity": "normal",
       "timestamp": 1797319548,
       "jalali_date": "1405/09/24 10:55"
-    },
-    {
-      "id": "a8a5c4ea365033b8b478cc3f1178ca2c",
-      "title": "تمرکز آلودگی هوا در کلانشهرها | یاسوج و گچساران از وضعیت خطرناک خارج شدند",
-      "summary": "پایداری هوا در شبانه روز گذشته غلظت آلاینده ها را در چند استان و مرکز صنعتی افزایش داد و اصفهان با ثبت 17 شهر ناسالم برای همه گروه های سنی، آلوده ترین استان کشور شد.",
-      "link": "https://www.hamshahrionline.ir/news/1094668/%D8%AA%D9%85%D8%B1%DA%A9%D8%B2-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%DA%A9%D9%84%D8%A7%D9%86%D8%B4%D9%87%D8%B1%D9%87%D8%A7-%DB%8C%D8%A7%D8%B3%D9%88%D8%AC-%D9%88-%DA%AF%DA%86%D8%B3%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D8%AE%D8%B7%D8%B1%D9%86%D8%A7%DA%A9",
-      "agency": "همشهری",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "کهگیلویه و بویراحمد",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 22,
-      "severity": "normal",
-      "timestamp": 1797274768,
-      "jalali_date": "1405/09/23 22:29"
     },
     {
       "id": "e0706a24bce943fb316d131bd1c519ab",
