@@ -1,23 +1,23 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/01 08:28",
-  "generated_at": 1797915517,
+  "last_updated": "1405/10/01 10:40",
+  "generated_at": 1797923428,
   "statistics": {
-    "total": 63,
-    "last_24h": 7,
+    "total": 60,
+    "last_24h": 5,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 63,
+    "normal_count": 60,
     "category_breakdown": {
       "human_env": 24,
       "natural_env": 16,
-      "marine_env": 14,
+      "marine_env": 12,
       "protection_legal": 2,
-      "education_governance": 7
+      "education_governance": 6
     },
     "top_provinces": {
-      "تهران": 21,
-      "اصفهان": 12,
+      "تهران": 19,
+      "اصفهان": 11,
       "فارس": 2,
       "گیلان": 2,
       "البرز": 2,
@@ -28,21 +28,21 @@
       "هرمزگان": 1
     },
     "strategic_assets": {
-      "دریاچه ارومیه": 4,
       "جنگل‌های هیرکانی": 3,
-      "زاینده‌رود و تالاب گاوخونی": 3,
+      "دریاچه ارومیه": 3,
       "دریای خزر و میانکاله": 3,
       "خلیج فارس و تنگه هرمز": 2,
+      "زاینده‌رود و تالاب گاوخونی": 2,
       "زیستگاه یوزپلنگ آسیایی": 1,
       "تالاب هورالعظیم و خوزستان": 1
     },
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 1,
-      "neutral_report": 62
+      "neutral_report": 59
     },
     "agency_breakdown": {
-      "مهر": 19,
+      "مهر": 16,
       "ایمنا": 14,
       "خبرآنلاین": 9,
       "همشهری": 8,
@@ -865,54 +865,6 @@
       "severity": "normal",
       "timestamp": 1797492411,
       "jalali_date": "1405/09/26 10:56"
-    },
-    {
-      "id": "48cb75dcb50de9c4c015d2052a248006",
-      "title": "ساخت شهرک زیتون در اراضی پارک ملی سرخه حصار غیرقانونی است",
-      "summary": "رییس سازمان حفاظت محیط زیست در واکنش به برخی خبرهای منتشرشده درباره شهرک زیتون تاکید کرد: ساخت شهرک زیتون در اراضی پارک ملی سرخه حصار غیرقانونی است.",
-      "link": "https://www.mehrnews.com/news/7045418/%D8%B3%D8%A7%D8%AE%D8%AA-%D8%B4%D9%87%D8%B1%DA%A9-%D8%B2%DB%8C%D8%AA%D9%88%D9%86-%D8%AF%D8%B1-%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D9%BE%D8%A7%D8%B1%DA%A9-%D9%85%D9%84%DB%8C-%D8%B3%D8%B1%D8%AE%D9%87-%D8%AD%D8%B5%D8%A7%D8%B1-%D8%BA%DB%8C%D8%B1%D9%82%D8%A7%D9%86%D9%88%D9%86%DB%8C-%D8%A7%D8%B3%D8%AA",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "education_governance",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1797490588,
-      "jalali_date": "1405/09/26 10:26"
-    },
-    {
-      "id": "144c1efbecabfafd1118631b6940d60c",
-      "title": "تراز دریاچه ارومیه افزایش یافت",
-      "summary": "تراز دریاچه ارومیه به 1270 متر و 61 سانتی متر رسید و نسبت به مدت مشابه سال گذشته 79 سانتی متر افزایش یافت.",
-      "link": "https://www.mehrnews.com/news/7045434/%D8%AA%D8%B1%D8%A7%D8%B2-%D8%AF%D8%B1%DB%8C%D8%A7%DA%86%D9%87-%D8%A7%D8%B1%D9%88%D9%85%DB%8C%D9%87-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%DB%8C%D8%A7%D9%81%D8%AA",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "تهران",
-      "strategic_asset": "دریاچه ارومیه",
-      "stance": "neutral_report",
-      "crisis_score": 18,
-      "severity": "normal",
-      "timestamp": 1797490498,
-      "jalali_date": "1405/09/26 10:24"
-    },
-    {
-      "id": "cb9036579f83451e375426a5b93b9cb7",
-      "title": "بخشی از شمال تالاب گاوخونی آبگیری شد؛ آغاز بزم و آواز پرندگان مهاجر",
-      "summary": "اصفهان- معاون محیط زیست طبیعی اداره کل حفاظت محیط زیست استان اصفهان گفت: بیش از 5 میلیون مترمکعب آب رهاسازی شده به تالاب گاوخونی رسیده و لکه های آبی در بخش شمالی آن شکل گرفته است.",
-      "link": "https://www.mehrnews.com/news/7045339/%D8%A8%D8%AE%D8%B4%DB%8C-%D8%A7%D8%B2-%D8%B4%D9%85%D8%A7%D9%84-%D8%AA%D8%A7%D9%84%D8%A7%D8%A8-%DA%AF%D8%A7%D9%88%D8%AE%D9%88%D9%86%DB%8C-%D8%A2%D8%A8%DA%AF%DB%8C%D8%B1%DB%8C-%D8%B4%D8%AF-%D8%A2%D8%BA%D8%A7%D8%B2-%D8%A8%D8%B2%D9%85-%D9%88-%D8%A2%D9%88%D8%A7%D8%B2-%D9%BE%D8%B1%D9%86%D8%AF%DA%AF%D8%A7%D9%86",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "اصفهان",
-      "strategic_asset": "زاینده‌رود و تالاب گاوخونی",
-      "stance": "neutral_report",
-      "crisis_score": 18,
-      "severity": "normal",
-      "timestamp": 1797489520,
-      "jalali_date": "1405/09/26 10:08"
     },
     {
       "id": "4040289365b0f382dc97e48ce701c93b",
