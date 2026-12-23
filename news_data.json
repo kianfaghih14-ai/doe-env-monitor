@@ -1,16 +1,16 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/02 22:28",
-  "generated_at": 1798052320,
+  "last_updated": "1405/10/03 00:19",
+  "generated_at": 1798058995,
   "statistics": {
-    "total": 62,
-    "last_24h": 6,
+    "total": 63,
+    "last_24h": 7,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 62,
+    "normal_count": 63,
     "category_breakdown": {
       "human_env": 28,
-      "natural_env": 13,
+      "natural_env": 14,
       "marine_env": 12,
       "protection_legal": 2,
       "education_governance": 7
@@ -18,9 +18,9 @@
     "top_provinces": {
       "تهران": 20,
       "اصفهان": 11,
+      "گیلان": 3,
       "البرز": 3,
       "فارس": 2,
-      "گیلان": 2,
       "کرمان": 2,
       "آذربایجان غربی": 2,
       "سمنان": 1,
@@ -38,14 +38,14 @@
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 1,
-      "neutral_report": 61
+      "neutral_report": 62
     },
     "agency_breakdown": {
       "مهر": 14,
       "ایمنا": 14,
       "خبرآنلاین": 12,
+      "ایرنا": 9,
       "همشهری": 8,
-      "ایرنا": 8,
       "اطلاعات": 4,
       "راز بقا": 1,
       "باشگاه خبرنگاران": 1
@@ -81,6 +81,22 @@
     }
   },
   "news": [
+    {
+      "id": "d70493b3e1cdac8a6f93d52b516566ae",
+      "title": "فیلم | فلامینگوی درمان شده به طبیعت پارک ملی بوجاق بازگشت",
+      "summary": "رشت- ایرنا- رییس اداره پارک ملی خشکی دریایی بوجاق اعلام کرد: یک قطعه فلامینگو پس از طی مراحل درمان و بازیابی توان جسمانی و قدرت پرواز با تلاش محیط بانان و کارشناسان محیط زیست در زیستگاه طبیعی خود در پارک ملی خشکی - دریایی بوجاق رهاسازی شد.",
+      "link": "https://www.irna.ir/news/86357721/%D9%81%DB%8C%D9%84%D9%85-%D9%81%D9%84%D8%A7%D9%85%DB%8C%D9%86%DA%AF%D9%88%DB%8C-%D8%AF%D8%B1%D9%85%D8%A7%D9%86-%D8%B4%D8%AF%D9%87-%D8%A8%D9%87-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%D9%BE%D8%A7%D8%B1%DA%A9-%D9%85%D9%84%DB%8C-%D8%A8%D9%88%D8%AC%D8%A7%D9%82-%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%AA",
+      "agency": "ایرنا",
+      "section": "محیط زیست",
+      "category": "natural_env",
+      "province": "گیلان",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 8,
+      "severity": "normal",
+      "timestamp": 1798058388,
+      "jalali_date": "1405/10/03 00:09"
+    },
     {
       "id": "55409e3eed3a8bfd7b3d928ad7666da9",
       "title": "هشدار هواشناسی تهران درباره تشدید آلودگی هوا و ماندگاری سرمای شدید",
