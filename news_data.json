@@ -1,10 +1,10 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/05 00:15",
-  "generated_at": 1798231549,
+  "last_updated": "1405/10/05 02:16",
+  "generated_at": 1798238769,
   "statistics": {
     "total": 58,
-    "last_24h": 6,
+    "last_24h": 7,
     "critical_count": 0,
     "warning_count": 0,
     "normal_count": 58,
@@ -79,6 +79,22 @@
     }
   },
   "news": [
+    {
+      "id": "95eac3ff1c81df752ae9af5105aa5f20",
+      "title": "لایحه اصلاح قانون به کارگیری سلاح، دوباره در دستور کار مجلس قرار گرفت",
+      "summary": "رییس سازمان حفاظت محیط زیست، با اشاره به قرار گرفتن مجدد لایحه اصلاح قانون به کارگیری سلاح در دستور کار صحن علنی مجلس، ابراز امیدواری کرد این لایحه با هدف حمایت از محیط بانان به تصویب برسد.",
+      "link": "https://www.mehrnews.com/news/7053363/%D9%84%D8%A7%DB%8C%D8%AD%D9%87-%D8%A7%D8%B5%D9%84%D8%A7%D8%AD-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A8%D9%87-%DA%A9%D8%A7%D8%B1%DA%AF%DB%8C%D8%B1%DB%8C-%D8%B3%D9%84%D8%A7%D8%AD-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AF%D8%B1-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%DA%A9%D8%A7%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D9%82%D8%B1%D8%A7%D8%B1",
+      "agency": "مهر",
+      "section": "محیط زیست",
+      "category": "education_governance",
+      "province": "تهران",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 8,
+      "severity": "normal",
+      "timestamp": 1798233456,
+      "jalali_date": "1405/10/05 00:47"
+    },
     {
       "id": "fc1a04707a04adfd34b0a3e374e13f95",
       "title": "رییس سازمان حفاظت محیط زیست:امیدوارم قانون به کارگیری سلاح به نفع محیط بانان اصلاح شود",
@@ -670,22 +686,6 @@
       "severity": "normal",
       "timestamp": 1797757500,
       "jalali_date": "1405/09/29 12:35"
-    },
-    {
-      "id": "a95c1452722126b29aecf2b99e69a487",
-      "title": "انصاری: هنر و موسیقی، پیوند انسان و طبیعت را تقویت می کنند",
-      "summary": "رییس سازمان حفاظت محیط زیست، بر نقش هنر و موسیقی در تقویت فرهنگ حفاظت از طبیعت و اصلاح نگاه انسان به محیط زیست تاکید کرد.",
-      "link": "https://www.mehrnews.com/news/7048661/%D8%A7%D9%86%D8%B5%D8%A7%D8%B1%DB%8C-%D9%87%D9%86%D8%B1-%D9%88-%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C-%D9%BE%DB%8C%D9%88%D9%86%D8%AF-%D8%A7%D9%86%D8%B3%D8%A7%D9%86-%D9%88-%D8%B7%D8%A8%DB%8C%D8%B9%D8%AA-%D8%B1%D8%A7-%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D9%85%DB%8C-%DA%A9%D9%86%D9%86%D8%AF",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "education_governance",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1797757215,
-      "jalali_date": "1405/09/29 12:30"
     },
     {
       "id": "26c15435dcdaef231d0bb5c9fd7f27ed",
