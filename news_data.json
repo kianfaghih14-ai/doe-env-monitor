@@ -1,50 +1,50 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/05 12:20",
-  "generated_at": 1798275055,
+  "last_updated": "1405/10/05 14:12",
+  "generated_at": 1798281738,
   "statistics": {
-    "total": 57,
-    "last_24h": 9,
+    "total": 50,
+    "last_24h": 10,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 57,
+    "normal_count": 50,
     "category_breakdown": {
-      "human_env": 29,
+      "human_env": 22,
       "natural_env": 11,
       "marine_env": 10,
       "protection_legal": 2,
       "education_governance": 5
     },
     "top_provinces": {
-      "تهران": 19,
+      "تهران": 14,
       "اصفهان": 10,
       "گیلان": 4,
       "البرز": 3,
+      "فارس": 2,
       "آذربایجان غربی": 2,
       "مازندران": 1,
       "مرکزی": 1,
       "کرمان": 1,
-      "سمنان": 1,
-      "فارس": 1
+      "سمنان": 1
     },
     "strategic_assets": {
-      "دریاچه ارومیه": 3,
-      "خلیج فارس و تنگه هرمز": 2,
+      "خلیج فارس و تنگه هرمز": 3,
       "زاینده‌رود و تالاب گاوخونی": 2,
       "جنگل‌های هیرکانی": 2,
+      "دریاچه ارومیه": 2,
       "تالاب هورالعظیم و خوزستان": 1
     },
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 2,
-      "neutral_report": 55
+      "neutral_report": 48
     },
     "agency_breakdown": {
       "ایمنا": 14,
-      "خبرآنلاین": 14,
       "مهر": 9,
       "ایرنا": 8,
       "همشهری": 8,
+      "خبرآنلاین": 7,
       "اطلاعات": 3,
       "باشگاه خبرنگاران": 1
     },
@@ -79,6 +79,38 @@
     }
   },
   "news": [
+    {
+      "id": "a58356893df058539de99782aa65e47f",
+      "title": "ایران زیر بارش برف و باران می رود؛ هشدار هواشناسی برای همه استان ها / خلیج فارس مواج می شود",
+      "summary": "سازمان هواشناسی نسبت به بارش برف و باران در همه استان ها همچنین افزایش ارتفاع موج در خلیج فارس هشدار داد.",
+      "link": "https://www.khabaronline.ir/tiny/news-2319024",
+      "agency": "خبرآنلاین",
+      "section": "محیط زیست",
+      "category": "marine_env",
+      "province": "فارس",
+      "strategic_asset": "خلیج فارس و تنگه هرمز",
+      "stance": "neutral_report",
+      "crisis_score": 18,
+      "severity": "normal",
+      "timestamp": 1798281453,
+      "jalali_date": "1405/10/05 14:07"
+    },
+    {
+      "id": "23102ec92a8ef1f5d2d00aeabc4705bb",
+      "title": "آلودگی هوای اصفهان، امروز شنبه 5 دی + جدول شاخص کیفیت هوا به تفکیک مناطق",
+      "summary": "شاخص کیفیت هوای اصفهان امروز _شنبه پنجم دی _ با عدد 135 در وضعیت ناسالم برای گروه های حساس ثبت شد.",
+      "link": "https://www.imna.ir/news/1030769/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D8%B4%D9%86%D8%A8%D9%87-%DB%B5-%D8%AF%DB%8C-%D8%AC%D8%AF%D9%88%D9%84-%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%87%D9%88%D8%A7-%D8%A8%D9%87",
+      "agency": "ایمنا",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "اصفهان",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1798277009,
+      "jalali_date": "1405/10/05 12:53"
+    },
     {
       "id": "f2ebb29a349558f32ae00c1382444552",
       "title": "تیراندازی غیرمجاز در منطقه حفاظت شده البرز مرکزی",
@@ -608,22 +640,6 @@
       "jalali_date": "1405/09/30 10:51"
     },
     {
-      "id": "aa710108364ecd61d5f5ea5556ef52e4",
-      "title": "پیش بینی وضعیت هوا طی پنج روز آینده/ سرمای ماندگار تا پایان هفته در کشور/ افزایش آلودگی هوای کلانشهرها",
-      "summary": "رییس مرکز ملی پیش بینی و مدیریت بحران مخاطرات وضع هوا، از ماندگاری هوای سرد در بیشتر مناطق کشور طی پنج روز آینده خبر داد.",
-      "link": "https://www.khabaronline.ir/news/2317341/%D9%BE%DB%8C%D8%B4-%D8%A8%DB%8C%D9%86%DB%8C-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D9%87%D9%88%D8%A7-%D8%B7%DB%8C-%D9%BE%D9%86%D8%AC-%D8%B1%D9%88%D8%B2-%D8%A2%DB%8C%D9%86%D8%AF%D9%87-%D8%B3%D8%B1%D9%85%D8%A7%DB%8C-%D9%85%D8%A7%D9%86%D8%AF%DA%AF%D8%A7%D8%B1-%D8%AA%D8%A7-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D9%87%D9%81%D8%AA%D9%87",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "ستادی / ملی",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797832860,
-      "jalali_date": "1405/09/30 09:31"
-    },
-    {
       "id": "49fb6fe9ec8dba8370297d1a155b4161",
       "title": "پایداری آبشخورها؛ ضامن بقای تنوع زیستی در اقلیم های خشک",
       "summary": "آبشخورها حیاتی ترین منابع آب زیستی حیات وحش در اقلیم های گرمسیری منطقه در دوره های خشکسالی است که تامین، حفاظت و اطمینان از پایداری آبی آن ها با وجود تغییرات اقلیم، کاهش بارندگی و خشکسالی های متوالی، تنوع زیستی را به ورطه نابودی نمی کشاند.",
@@ -736,38 +752,6 @@
       "jalali_date": "1405/09/29 11:23"
     },
     {
-      "id": "5d76f86c56b7b8569cfd3cd58a477dee",
-      "title": "سرما در کشور ماندگار شد/ افزایش آلودگی هوای کلانشهرها",
-      "summary": "رییس مرکز ملی پیش بینی و مدیریت بحران مخاطرات وضع هوا از ماندگاری هوای سرد در بیشتر مناطق کشور طی پنج روز آینده خبر داد.",
-      "link": "https://www.khabaronline.ir/news/2316912/%D8%B3%D8%B1%D9%85%D8%A7-%D8%AF%D8%B1-%DA%A9%D8%B4%D9%88%D8%B1-%D9%85%D8%A7%D9%86%D8%AF%DA%AF%D8%A7%D8%B1-%D8%B4%D8%AF-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%DA%A9%D9%84%D8%A7%D9%86%D8%B4%D9%87%D8%B1%D9%87%D8%A7",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "ستادی / ملی",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797747000,
-      "jalali_date": "1405/09/29 09:40"
-    },
-    {
-      "id": "cfefc5b5eadd2cef75aa216f1f58b90d",
-      "title": "هشدار هواشناسی درباره تشدید آلودگی هوا در تهران، کرج، اراک و اصفهان تا پنج شنبه",
-      "summary": "سازمان هواشناسی نسبت به افزایش آلودگی هوا از فردا یکشنبه هشدار داد.",
-      "link": "https://www.khabaronline.ir/news/2316738/%D9%87%D8%B4%D8%AF%D8%A7%D8%B1-%D9%87%D9%88%D8%A7%D8%B4%D9%86%D8%A7%D8%B3%DB%8C-%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87-%D8%AA%D8%B4%D8%AF%DB%8C%D8%AF-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%DA%A9%D8%B1%D8%AC-%D8%A7%D8%B1%D8%A7%DA%A9-%D9%88",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797705060,
-      "jalali_date": "1405/09/28 22:01"
-    },
-    {
       "id": "fa60c3d945e6ea49f8c7ee377ad75355",
       "title": "رقص رنگ ها در جنگل های هیرکانی",
       "summary": "رقص رنگ ها در جنگل های هیرکانی",
@@ -800,22 +784,6 @@
       "jalali_date": "1405/09/28 16:36"
     },
     {
-      "id": "aa5339122c2bedb74316efc698b65678",
-      "title": "افزایش دما و آلودگی هوا در راه تهران",
-      "summary": "اداره کل هواشناسی استان تهران از افزایش دما و آلودگی از فردا (29 آذر) خبر داد.",
-      "link": "https://www.khabaronline.ir/news/2316651/%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%AF%D9%85%D8%A7-%D9%88-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%D8%B1%D8%A7%D9%87-%D8%AA%D9%87%D8%B1%D8%A7%D9%86",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797679860,
-      "jalali_date": "1405/09/28 15:01"
-    },
-    {
       "id": "2365087e7bed9586ed877a4d1f681a02",
       "title": "دختران هم محیط بان می شوند؟ | گرایش های جدید محیط زیستی به دانشگاه می آیند",
       "summary": "دختران علاقه مند به طبیعت می توانند از سال آینده در رشته های کاردانی محیط زیست با گرایش اکوتوریسم و آموزش محیط زیست ادامه تحصیل دهند.",
@@ -830,22 +798,6 @@
       "severity": "normal",
       "timestamp": 1797677425,
       "jalali_date": "1405/09/28 14:20"
-    },
-    {
-      "id": "337367a9a2dd175c42352d58a56a0aaa",
-      "title": "هشدار هواشناسی؛ افزایش آلودگی هوا در تهران و سه کلانشهر دیگر",
-      "summary": "سازمان هواشناسی نسبت به افزایش غلظت آلاینده های جوی در تهران و سه کلانشهر دیگر هشدار داد.",
-      "link": "https://www.khabaronline.ir/news/2316595/%D9%87%D8%B4%D8%AF%D8%A7%D8%B1-%D9%87%D9%88%D8%A7%D8%B4%D9%86%D8%A7%D8%B3%DB%8C-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D9%88-%D8%B3%D9%87-%DA%A9%D9%84%D8%A7%D9%86%D8%B4%D9%87%D8%B1-%D8%AF%DB%8C%DA%AF%D8%B1",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797677340,
-      "jalali_date": "1405/09/28 14:19"
     },
     {
       "id": "f69719eee65d1f4b3ed324acdd546451",
@@ -880,22 +832,6 @@
       "jalali_date": "1405/09/28 11:09"
     },
     {
-      "id": "d8617a19bfdcc9e6a3329071bfb28ae3",
-      "title": "تداوم سرما در کشور طی پنج روز آینده/ افزایش آلودگی هوای کلانشهرها از یکشنبه",
-      "summary": "رییس مرکز ملی پیش بینی و مدیریت بحران مخاطرات وضع هوا از تداوم هوای سرد و کاهش محسوس دما در بیشتر مناطق کشور طی پنج روز آینده خبر داد.",
-      "link": "https://www.khabaronline.ir/news/2316479/%D8%AA%D8%AF%D8%A7%D9%88%D9%85-%D8%B3%D8%B1%D9%85%D8%A7-%D8%AF%D8%B1-%DA%A9%D8%B4%D9%88%D8%B1-%D8%B7%DB%8C-%D9%BE%D9%86%D8%AC-%D8%B1%D9%88%D8%B2-%D8%A2%DB%8C%D9%86%D8%AF%D9%87-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%DA%A9%D9%84%D8%A7%D9%86%D8%B4%D9%87%D8%B1%D9%87%D8%A7",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "ستادی / ملی",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797660120,
-      "jalali_date": "1405/09/28 09:32"
-    },
-    {
       "id": "a6dde84e4553960d1dc17907344abe0e",
       "title": "خبر خوش از دریاچه ارومیه | افزایش 79 سانتی متری تراز آب با بارندگی های اخیر",
       "summary": "بارندگی هفته های اخیر در آذربایجان غربی، دریاچه ارومیه را پر آب کرد؛ در حال حاضر تراز دریاچه ارومیه به 1270 متر و 61 سانتی متر رسیده است که نسبت به مدت مشابه سال گذشته 79 سانتی متر افزایش یافته.",
@@ -926,54 +862,6 @@
       "severity": "normal",
       "timestamp": 1797577507,
       "jalali_date": "1405/09/27 10:35"
-    },
-    {
-      "id": "bcf1662a3a00a3baa6b6306a06015f7c",
-      "title": "آلودگی هوای اصفهان، امروز پنجشنبه 26 آذر + جدول شاخص کیفیت هوا به تفکیک مناطق",
-      "summary": "شاخص کیفیت هوای اصفهان امروز _پنجشنبه 26 آذر_ با عدد 106 در وضعیت ناسالم برای گروه های حساس ثبت شد.",
-      "link": "https://www.imna.ir/news/1028395/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7%DB%8C-%D8%A7%D8%B5%D9%81%D9%87%D8%A7%D9%86-%D8%A7%D9%85%D8%B1%D9%88%D8%B2-%D9%BE%D9%86%D8%AC%D8%B4%D9%86%D8%A8%D9%87-%DB%B2%DB%B6-%D8%A2%D8%B0%D8%B1-%D8%AC%D8%AF%D9%88%D9%84-%D8%B4%D8%A7%D8%AE%D8%B5-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D9%87%D9%88%D8%A7",
-      "agency": "ایمنا",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "اصفهان",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797513256,
-      "jalali_date": "1405/09/26 16:44"
-    },
-    {
-      "id": "a0ca89fa8b12c72aaecee79797c49dcc",
-      "title": "دریاچه ارومیه جان گرفت؛ افزایش 79 سانتی متری تراز آب در یک سال",
-      "summary": "تراز دریاچه ارومیه به 1270 متر و 61 سانتی متر رسید.",
-      "link": "https://www.khabaronline.ir/news/2315844/%D8%AF%D8%B1%DB%8C%D8%A7%DA%86%D9%87-%D8%A7%D8%B1%D9%88%D9%85%DB%8C%D9%87-%D8%AC%D8%A7%D9%86-%DA%AF%D8%B1%D9%81%D8%AA-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%DB%B7%DB%B9-%D8%B3%D8%A7%D9%86%D8%AA%DB%8C-%D9%85%D8%AA%D8%B1%DB%8C-%D8%AA%D8%B1%D8%A7%D8%B2-%D8%A2%D8%A8-%D8%AF%D8%B1-%DB%8C%DA%A9-%D8%B3%D8%A7%D9%84",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "marine_env",
-      "province": "تهران",
-      "strategic_asset": "دریاچه ارومیه",
-      "stance": "neutral_report",
-      "crisis_score": 18,
-      "severity": "normal",
-      "timestamp": 1797500040,
-      "jalali_date": "1405/09/26 13:04"
-    },
-    {
-      "id": "4040289365b0f382dc97e48ce701c93b",
-      "title": "56 هزار و 459 مرگ منتسب به آلودگی هوا در کشور/ تهران با 8300 مورد در صدر قرار گرفت",
-      "summary": "معاون بهداشت وزارت بهداشت با اشاره به پیامدهای آلودگی هوا بر سلامت مردم گفت: بر اساس آخرین برآوردها، در سال گذشته، 56 هزار و 459 مورد مرگ در کشور منتسب به آلودگی هوا بوده و خسارت اقتصادی ناشی از اثرات این آلاینده ها بر سلامت جامعه سالانه بیش از 12.3 میلیارد دلار برآورد شده است.",
-      "link": "https://www.khabaronline.ir/news/2315612/%DB%B5%DB%B6-%D9%87%D8%B2%D8%A7%D8%B1-%D9%88-%DB%B4%DB%B5%DB%B9-%D9%85%D8%B1%DA%AF-%D9%85%D9%86%D8%AA%D8%B3%D8%A8-%D8%A8%D9%87-%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%DA%A9%D8%B4%D9%88%D8%B1-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D8%A8%D8%A7-%DB%B8%DB%B3%DB%B0%DB%B0",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1797445800,
-      "jalali_date": "1405/09/25 22:00"
     },
     {
       "id": "70a09c5c981b812c4b2c5242d58641d1",
