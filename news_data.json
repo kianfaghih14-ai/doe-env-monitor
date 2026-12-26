@@ -1,18 +1,18 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/05 16:24",
-  "generated_at": 1798289689,
+  "last_updated": "1405/10/05 18:12",
+  "generated_at": 1798296131,
   "statistics": {
-    "total": 50,
-    "last_24h": 10,
+    "total": 51,
+    "last_24h": 11,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 50,
+    "normal_count": 51,
     "category_breakdown": {
-      "human_env": 22,
+      "human_env": 24,
       "natural_env": 11,
       "marine_env": 10,
-      "protection_legal": 2,
+      "protection_legal": 1,
       "education_governance": 5
     },
     "top_provinces": {
@@ -22,10 +22,10 @@
       "البرز": 3,
       "فارس": 2,
       "آذربایجان غربی": 2,
+      "آذربایجان شرقی": 1,
       "مازندران": 1,
       "مرکزی": 1,
-      "کرمان": 1,
-      "سمنان": 1
+      "کرمان": 1
     },
     "strategic_assets": {
       "خلیج فارس و تنگه هرمز": 3,
@@ -36,15 +36,15 @@
     },
     "stance_breakdown": {
       "critical_of_doe": 0,
-      "positive_action": 2,
-      "neutral_report": 48
+      "positive_action": 1,
+      "neutral_report": 50
     },
     "agency_breakdown": {
       "ایمنا": 14,
       "مهر": 9,
+      "خبرآنلاین": 8,
       "ایرنا": 8,
       "همشهری": 8,
-      "خبرآنلاین": 7,
       "اطلاعات": 3,
       "باشگاه خبرنگاران": 1
     },
@@ -79,6 +79,38 @@
     }
   },
   "news": [
+    {
+      "id": "fa3195bacca24ff7e79d17836ee687ce",
+      "title": "آلودگی هوا مدارس تبریز و 9 شهرستان دیگر را در روز یکشنبه غیرحضوری کرد",
+      "summary": "در پی تداوم آلودگی هوا و بر اساس تصمیم کارگروه اضطرار، فعالیت تمامی مدارس در همه مقاطع تحصیلی 10 شهرستان آذربایجان شرقی روز یکشنبه ششم دی ماه به صورت غیرحضوری برگزار می شود.",
+      "link": "https://www.khabaronline.ir/tiny/news-2319182",
+      "agency": "خبرآنلاین",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "آذربایجان شرقی",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1798293537,
+      "jalali_date": "1405/10/05 17:28"
+    },
+    {
+      "id": "b50b2c22f1f54dadd70986d51a4ba4d5",
+      "title": "آلودگی هوا در البرز تا میانه هفته ادامه دارد",
+      "summary": "کرج _ هواشناسی البرز با اعلام هشدار سطح زرد پایداری جو، از افزایش غلظت آلاینده های جوی و تداوم شرایط نامساعد کیفیت هوا تا میانه هفته خبر داد.",
+      "link": "https://www.mehrnews.com/news/7054079/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AA%D8%A7-%D9%85%DB%8C%D8%A7%D9%86%D9%87-%D9%87%D9%81%D8%AA%D9%87-%D8%A7%D8%AF%D8%A7%D9%85%D9%87-%D8%AF%D8%A7%D8%B1%D8%AF",
+      "agency": "مهر",
+      "section": "محیط زیست",
+      "category": "human_env",
+      "province": "البرز",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 12,
+      "severity": "normal",
+      "timestamp": 1798291195,
+      "jalali_date": "1405/10/05 16:49"
+    },
     {
       "id": "a58356893df058539de99782aa65e47f",
       "title": "ایران زیر بارش برف و باران می رود؛ هشدار هواشناسی برای همه استان ها / خلیج فارس مواج می شود",
@@ -702,22 +734,6 @@
       "severity": "normal",
       "timestamp": 1797778280,
       "jalali_date": "1405/09/29 18:21"
-    },
-    {
-      "id": "8fcd6b4bdc77f6d217762a5e7c26866e",
-      "title": "دستگیری شکارچیان غیرمجاز در منطقه حفاظت شده البرز جنوبی",
-      "summary": "کرج _ رییس اداره حفاظت محیط زیست شهرستان کرج گفت: شکارچیان غیرمجاز در جریان گشت شبانه محیط بانان در البرز جنوبی دستگیر و تجهیزات شکار آنان کشف و ضبط شد.",
-      "link": "https://www.mehrnews.com/news/7048882/%D8%AF%D8%B3%D8%AA%DA%AF%DB%8C%D8%B1%DB%8C-%D8%B4%DA%A9%D8%A7%D8%B1%DA%86%DB%8C%D8%A7%D9%86-%D8%BA%DB%8C%D8%B1%D9%85%D8%AC%D8%A7%D8%B2-%D8%AF%D8%B1-%D9%85%D9%86%D8%B7%D9%82%D9%87-%D8%AD%D9%81%D8%A7%D8%B8%D8%AA-%D8%B4%D8%AF%D9%87-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AC%D9%86%D9%88%D8%A8%DB%8C",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "protection_legal",
-      "province": "البرز",
-      "strategic_asset": null,
-      "stance": "positive_action",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1797765074,
-      "jalali_date": "1405/09/29 14:41"
     },
     {
       "id": "26c15435dcdaef231d0bb5c9fd7f27ed",
