@@ -1,15 +1,15 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/10 16:27",
-  "generated_at": 1798721861,
+  "last_updated": "1405/10/10 18:26",
+  "generated_at": 1798729007,
   "statistics": {
-    "total": 83,
-    "last_24h": 6,
+    "total": 81,
+    "last_24h": 5,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 83,
+    "normal_count": 81,
     "category_breakdown": {
-      "human_env": 35,
+      "human_env": 33,
       "natural_env": 24,
       "marine_env": 11,
       "protection_legal": 4,
@@ -18,10 +18,10 @@
     "top_provinces": {
       "تهران": 32,
       "اصفهان": 13,
-      "آذربایجان شرقی": 4,
-      "البرز": 3,
       "آذربایجان غربی": 3,
       "سمنان": 3,
+      "آذربایجان شرقی": 3,
+      "البرز": 2,
       "خوزستان": 2,
       "بوشهر": 2,
       "خراسان شمالی": 2,
@@ -40,11 +40,11 @@
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 1,
-      "neutral_report": 82
+      "neutral_report": 80
     },
     "agency_breakdown": {
-      "خبرآنلاین": 18,
-      "مهر": 16,
+      "خبرآنلاین": 17,
+      "مهر": 15,
       "ایرنا": 15,
       "ایمنا": 13,
       "همشهری": 8,
@@ -1138,38 +1138,6 @@
       "severity": "normal",
       "timestamp": 1798300093,
       "jalali_date": "1405/10/05 19:18"
-    },
-    {
-      "id": "fa3195bacca24ff7e79d17836ee687ce",
-      "title": "آلودگی هوا مدارس تبریز و 9 شهرستان دیگر را در روز یکشنبه غیرحضوری کرد",
-      "summary": "در پی تداوم آلودگی هوا و بر اساس تصمیم کارگروه اضطرار، فعالیت تمامی مدارس در همه مقاطع تحصیلی 10 شهرستان آذربایجان شرقی روز یکشنبه ششم دی ماه به صورت غیرحضوری برگزار می شود.",
-      "link": "https://www.khabaronline.ir/tiny/news-2319182",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "آذربایجان شرقی",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1798293537,
-      "jalali_date": "1405/10/05 17:28"
-    },
-    {
-      "id": "b50b2c22f1f54dadd70986d51a4ba4d5",
-      "title": "آلودگی هوا در البرز تا میانه هفته ادامه دارد",
-      "summary": "کرج _ هواشناسی البرز با اعلام هشدار سطح زرد پایداری جو، از افزایش غلظت آلاینده های جوی و تداوم شرایط نامساعد کیفیت هوا تا میانه هفته خبر داد.",
-      "link": "https://www.mehrnews.com/news/7054079/%D8%A2%D9%84%D9%88%D8%AF%DA%AF%DB%8C-%D9%87%D9%88%D8%A7-%D8%AF%D8%B1-%D8%A7%D9%84%D8%A8%D8%B1%D8%B2-%D8%AA%D8%A7-%D9%85%DB%8C%D8%A7%D9%86%D9%87-%D9%87%D9%81%D8%AA%D9%87-%D8%A7%D8%AF%D8%A7%D9%85%D9%87-%D8%AF%D8%A7%D8%B1%D8%AF",
-      "agency": "مهر",
-      "section": "محیط زیست",
-      "category": "human_env",
-      "province": "البرز",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 12,
-      "severity": "normal",
-      "timestamp": 1798291195,
-      "jalali_date": "1405/10/05 16:49"
     },
     {
       "id": "fdafcdac8599466599752dd2e2c2ada0",
