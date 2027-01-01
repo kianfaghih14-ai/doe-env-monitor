@@ -1,28 +1,28 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/11 22:23",
-  "generated_at": 1798829594,
+  "last_updated": "1405/10/12 00:14",
+  "generated_at": 1798836274,
   "statistics": {
-    "total": 70,
-    "last_24h": 7,
+    "total": 74,
+    "last_24h": 8,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 70,
+    "normal_count": 74,
     "category_breakdown": {
       "human_env": 29,
-      "natural_env": 20,
-      "marine_env": 12,
+      "natural_env": 22,
+      "marine_env": 14,
       "protection_legal": 1,
       "education_governance": 8
     },
     "top_provinces": {
-      "تهران": 29,
+      "تهران": 30,
       "اصفهان": 14,
       "آذربایجان غربی": 3,
       "سمنان": 3,
       "البرز": 2,
+      "خوزستان": 2,
       "بوشهر": 2,
-      "خوزستان": 1,
       "آذربایجان شرقی": 1,
       "هرمزگان": 1,
       "زنجان": 1
@@ -30,24 +30,26 @@
     "strategic_assets": {
       "زیستگاه یوزپلنگ آسیایی": 6,
       "دریاچه ارومیه": 3,
+      "خلیج فارس و تنگه هرمز": 3,
       "دریای خزر و میانکاله": 2,
+      "جنگل‌های هیرکانی": 2,
       "زاینده‌رود و تالاب گاوخونی": 2,
-      "خلیج فارس و تنگه هرمز": 2,
-      "جنگل‌های هیرکانی": 1,
-      "جنگل‌های بلوط زاگرس": 1
+      "جنگل‌های بلوط زاگرس": 1,
+      "تالاب هورالعظیم و خوزستان": 1
     },
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 2,
-      "neutral_report": 68
+      "neutral_report": 72
     },
     "agency_breakdown": {
+      "مهر": 16,
       "خبرآنلاین": 16,
-      "مهر": 15,
       "ایرنا": 12,
       "ایمنا": 10,
       "همشهری": 8,
       "صداوسیما": 8,
+      "اطلاعات": 3,
       "راز بقا": 1
     },
     "top_crisis_title": "2027؛ سال تلاقی بحران ها؛ زلزله،خشکسالی و جنگ /مهدی زارع: تاب آوری جای مسوولیت دولت را نمی گیرد",
@@ -81,6 +83,22 @@
     }
   },
   "news": [
+    {
+      "id": "d2ec37503c9bb775abf72d2f6695215b",
+      "title": "هیچ مصوبه ای برای خروج اراضی از پارک ملی سرخه حصار صادر نشده است",
+      "summary": "مدیرکل حفاظت محیط زیست استان تهران با رد اخبار منتشرشده درباره خروج 560 هکتار از اراضی پارک ملی سرخه حصار گفت: هیچ مصوبه ای برای خروج اراضی از پارک ملی سرخه حصار صادر نشده است.",
+      "link": "https://www.mehrnews.com/news/7060781/%D9%87%DB%8C%DA%86-%D9%85%D8%B5%D9%88%D8%A8%D9%87-%D8%A7%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AE%D8%B1%D9%88%D8%AC-%D8%A7%D8%B1%D8%A7%D8%B6%DB%8C-%D8%A7%D8%B2-%D9%BE%D8%A7%D8%B1%DA%A9-%D9%85%D9%84%DB%8C-%D8%B3%D8%B1%D8%AE%D9%87-%D8%AD%D8%B5%D8%A7%D8%B1-%D8%B5%D8%A7%D8%AF%D8%B1-%D9%86%D8%B4%D8%AF%D9%87",
+      "agency": "مهر",
+      "section": "محیط زیست",
+      "category": "natural_env",
+      "province": "تهران",
+      "strategic_asset": null,
+      "stance": "neutral_report",
+      "crisis_score": 8,
+      "severity": "normal",
+      "timestamp": 1798829888,
+      "jalali_date": "1405/10/11 22:28"
+    },
     {
       "id": "72a848884d9f0b186530177378d6f347",
       "title": "بارش برف و باران در تهران/ هشدار درباره یخبندان و آلودگی هوا",
@@ -1072,6 +1090,54 @@
       "severity": "normal",
       "timestamp": 1798388310,
       "jalali_date": "1405/10/06 19:48"
+    },
+    {
+      "id": "1abd418ba6992f667af744604d7eb1d1",
+      "title": "آب خلیج فارس به کرمان می رسد",
+      "summary": "پرونده مصرف بی رویه آب در حوزه های صنایع و کشاورزی شهرستان کرمان قرار است تا یک ماه دیگر با انتقال آب خلیج فارس به این دیار بسته شود تا به این ترتیب هم از هدررفت منابع زیرزمینی جلوگیری شده و هم این که تشدید بحران فرونشست متوقف شود.",
+      "link": "https://www.ettelaat.com/news/184958/%D8%A2%D8%A8-%D8%AE%D9%84%DB%8C%D8%AC-%D9%81%D8%A7%D8%B1%D8%B3-%D8%A8%D9%87-%DA%A9%D8%B1%D9%85%D8%A7%D9%86-%D9%85%DB%8C-%D8%B1%D8%B3%D8%AF",
+      "agency": "اطلاعات",
+      "section": "محیط زیست",
+      "category": "marine_env",
+      "province": "فارس",
+      "strategic_asset": "خلیج فارس و تنگه هرمز",
+      "stance": "neutral_report",
+      "crisis_score": 22,
+      "severity": "normal",
+      "timestamp": 1797873856,
+      "jalali_date": "1405/09/30 20:54"
+    },
+    {
+      "id": "fa60c3d945e6ea49f8c7ee377ad75355",
+      "title": "رقص رنگ ها در جنگل های هیرکانی",
+      "summary": "رقص رنگ ها در جنگل های هیرکانی",
+      "link": "https://www.ettelaat.com/photo/184536/%D8%B1%D9%82%D8%B5-%D8%B1%D9%86%DA%AF-%D9%87%D8%A7-%D8%AF%D8%B1-%D8%AC%D9%86%DA%AF%D9%84-%D9%87%D8%A7%DB%8C-%D9%87%DB%8C%D8%B1%DA%A9%D8%A7%D9%86%DB%8C",
+      "agency": "اطلاعات",
+      "section": "محیط زیست",
+      "category": "natural_env",
+      "province": "ستادی / ملی",
+      "strategic_asset": "جنگل‌های هیرکانی",
+      "stance": "neutral_report",
+      "crisis_score": 18,
+      "severity": "normal",
+      "timestamp": 1797691234,
+      "jalali_date": "1405/09/28 18:10"
+    },
+    {
+      "id": "70a09c5c981b812c4b2c5242d58641d1",
+      "title": "خنجر از پشت همسایه ایران؛ فاجعه در راه است؟",
+      "summary": "یک پژوهشگر با اشاره به دیوارکشی دولت عراق در محدوده تالاب هورالعظیم، نسبت به پیامدهای محیط زیستی و اقلیمی این اقدام هشدار می دهد.",
+      "link": "https://www.ettelaat.com/news/181438/%D8%A7%D9%82%D8%AF%D8%A7%D9%85-%D8%AA%D8%A7%D8%B2%D9%87-%D8%B9%D8%B1%D8%A7%D9%82-%D8%AF%D8%B1-%D9%85%D8%B1%D8%B2-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%81%D8%A7%D8%AC%D8%B9%D9%87-%D8%A8%D8%A7%D8%B1-%D8%AE%D9%88%D8%A7%D9%87%D8%AF-%D8%A8%D9%88%D8%AF",
+      "agency": "اطلاعات",
+      "section": "محیط زیست",
+      "category": "marine_env",
+      "province": "خوزستان",
+      "strategic_asset": "تالاب هورالعظیم و خوزستان",
+      "stance": "neutral_report",
+      "crisis_score": 18,
+      "severity": "normal",
+      "timestamp": 1796133060,
+      "jalali_date": "1405/09/10 17:21"
     },
     {
       "id": "b908e07a83ce6d7825a84b3aa4160398",
