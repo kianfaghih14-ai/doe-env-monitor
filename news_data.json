@@ -1,22 +1,22 @@
 {
   "schema_version": "7.0",
-  "last_updated": "1405/10/11 18:24",
-  "generated_at": 1798815256,
+  "last_updated": "1405/10/11 20:21",
+  "generated_at": 1798822295,
   "statistics": {
-    "total": 75,
-    "last_24h": 9,
+    "total": 74,
+    "last_24h": 8,
     "critical_count": 0,
     "warning_count": 0,
-    "normal_count": 75,
+    "normal_count": 74,
     "category_breakdown": {
       "human_env": 29,
       "natural_env": 22,
       "marine_env": 14,
-      "protection_legal": 2,
+      "protection_legal": 1,
       "education_governance": 8
     },
     "top_provinces": {
-      "تهران": 30,
+      "تهران": 29,
       "اصفهان": 14,
       "آذربایجان غربی": 3,
       "سمنان": 3,
@@ -40,10 +40,10 @@
     "stance_breakdown": {
       "critical_of_doe": 0,
       "positive_action": 2,
-      "neutral_report": 73
+      "neutral_report": 72
     },
     "agency_breakdown": {
-      "خبرآنلاین": 17,
+      "خبرآنلاین": 16,
       "مهر": 15,
       "ایرنا": 13,
       "ایمنا": 10,
@@ -1090,22 +1090,6 @@
       "severity": "normal",
       "timestamp": 1798388310,
       "jalali_date": "1405/10/06 19:48"
-    },
-    {
-      "id": "1b0559e7b107f880ceaecca9dc073c8d",
-      "title": "سردار شکارچی: دشمن تمام تجهیزات پیشرفته خود را در جنگ ایران به کار گرفت/ بیش از 30 کشور پشتیبان آمریکا بودند",
-      "summary": "سردار شکارچی گفت: ارتش تروریستی آمریکا با پشتوانه بیش از 30 کشور جهان، در نهم اسفندماه به جمهوری اسلامی ایران حمله کرد؛ با این حال، جمهوری اسلامی در یک دوره 10 تا 11 روزه، بدون حضور رهبری در صحنه عمومی، با دشمن جنگید.",
-      "link": "https://www.khabaronline.ir/tiny/news-2319440",
-      "agency": "خبرآنلاین",
-      "section": "محیط زیست",
-      "category": "protection_legal",
-      "province": "تهران",
-      "strategic_asset": null,
-      "stance": "neutral_report",
-      "crisis_score": 8,
-      "severity": "normal",
-      "timestamp": 1798383330,
-      "jalali_date": "1405/10/06 18:25"
     },
     {
       "id": "1abd418ba6992f667af744604d7eb1d1",
